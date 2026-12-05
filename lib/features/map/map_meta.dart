@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../core/geo/raster_coords.dart';
+import '../../core/utils/no_retry.dart';
 
 part 'map_meta.g.dart';
 
@@ -38,4 +39,4 @@ class MapMeta {
 final mapMetaProvider = FutureProvider<MapMeta>((ref) async {
   final json = await rootBundle.loadString(mapMetaAsset);
   return MapMeta.fromJson(jsonDecode(json) as Map<String, dynamic>);
-});
+}, retry: noRetry);

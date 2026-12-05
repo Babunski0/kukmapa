@@ -7,5 +7,42 @@
   "mapLoadError": "The map could not be loaded.",
   "@mapLoadError": {
     "description": "Shown instead of the map when the bundled map data is missing or broken."
-  }
+  },
+  "poisLoadError": "Places could not be loaded.",
+  "@poisLoadError": {
+    "description": "Shown when the bundled list of places (POIs) is missing or broken."
+  },
+
+  "filterAll": "All",
+  "filterActivities": "Activities",
+  "filterFoodAndDrink": "Food & drink",
+  "filterFamily": "Family",
+  "filterTrailsAndViewpoints": "Trails & viewpoints",
+  "filterServices": "Services",
+
+  "categoryActivity": "Activity",
+  "categoryFood": "Food & drink",
+  "categoryShop": "Shop",
+  "categoryFamily": "Family",
+  "categoryTrail": "Trail",
+  "categoryViewpoint": "Viewpoint",
+  "categoryService": "Service",
+  "categoryTransport": "Transport",
+
+  "statusOpen": "Open",
+  "statusClosed": "Closed",
+  "statusComingSoon": "Coming soon",
+
+  "poiHours": "Opening hours",
+  "poiPrice": "Price",
+  "poiNotes": "Good to know",
+  "infoComingSoon": "Information coming soon",
+  "@infoComingSoon": {
+    "description": "Shown for a data field whose real value is not known yet."
+  },
+
+  "poiListTitle": "All places",
+  "poiListTooltip": "List of places",
+  "poiSearchHint": "Search by name",
+  "poiSearchEmpty": "Nothing found."
 }

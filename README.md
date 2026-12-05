@@ -60,6 +60,16 @@ Skripta briše stare pločice. Flutter traži da svaki folder sa asset-ima bude 
 pa skripta sama prepisuje blok između `# BEGIN generated map tiles` i `# END generated map tiles`
 (ne mijenjaj ga ručno).
 
+## Podaci
+
+Sadržaji na platou (POI) su u `assets/data/pois.json`; format svih podataka je opisan u
+[docs/DATA_FORMAT.md](docs/DATA_FORMAT.md). Test `test/features/poi/pois_data_test.dart` provjerava
+pravi fajl (jedinstveni ID-jevi, oba jezika, pozicije unutar mape, slike postoje), pa greška u podacima
+obara CI.
+
+Neutralna placeholder slika za kartice: `dart run tools/make_placeholder_poi_image.dart`
+(-> `assets/images/poi/placeholder.png`).
+
 Koordinate POI-ja i kontrolnih tačaka zadaju se u pikselima originalne ilustracije (gornji lijevi
 ugao je 0,0). Placeholder mapa ima mrežu sa ispisanim pikselima na svakih 512 px.
 

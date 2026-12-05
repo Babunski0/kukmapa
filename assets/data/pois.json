@@ -1,0 +1,195 @@
+[
+  {
+    "id": "upper-station",
+    "category": "transport",
+    "name": {"sr": "Gornja stanica žičare", "en": "Cable car upper station"},
+    "description": {"sr": "TODO(data) izlaz iz gondole", "en": "TODO(data) gondola exit"},
+    "pos": {"type": "px", "x": 2048, "y": 2720},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "ticket-office",
+    "category": "service",
+    "name": {"sr": "Blagajna", "en": "Ticket office"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 2300, "y": 2620},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "info-desk",
+    "category": "service",
+    "name": {"sr": "Info pult", "en": "Information desk"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1800, "y": 2620},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "transfer-stop",
+    "category": "transport",
+    "name": {"sr": "Stanica transfera", "en": "Transfer stop"},
+    "description": {
+      "sr": "TODO(data) transfer do Mauzoleja, Njeguša i Cetinja",
+      "en": "TODO(data) transfer to the Mausoleum, Njeguši and Cetinje"
+    },
+    "pos": {"type": "px", "x": 1450, "y": 2500},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "wc",
+    "category": "service",
+    "name": {"sr": "Toalet (WC)", "en": "Toilets (WC)"},
+    "pos": {"type": "px", "x": 2550, "y": 2450},
+    "status": "open"
+  },
+  {
+    "id": "first-aid",
+    "category": "service",
+    "name": {"sr": "Prva pomoć", "en": "First aid"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1700, "y": 2380},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "bazaar",
+    "category": "shop",
+    "name": {"sr": "Bazar", "en": "Bazaar"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 2100, "y": 2360},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "restaurant-1",
+    "category": "food",
+    "name": {"sr": "Restoran", "en": "Restaurant"},
+    "description": {"sr": "TODO(data) naziv i opis", "en": "TODO(data) name and description"},
+    "pos": {"type": "px", "x": 2450, "y": 2150},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "bar-1",
+    "category": "food",
+    "name": {"sr": "Bar", "en": "Bar"},
+    "description": {"sr": "TODO(data) naziv i opis", "en": "TODO(data) name and description"},
+    "pos": {"type": "px", "x": 1700, "y": 2120},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "aerobar",
+    "category": "food",
+    "name": {"sr": "Aerobar", "en": "Aerobar"},
+    "description": {
+      "sr": "TODO(data) provjeriti kategoriju (bar ili atrakcija)",
+      "en": "TODO(data) check category (bar or attraction)"
+    },
+    "pos": {"type": "px", "x": 2800, "y": 1900},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "coming_soon"
+  },
+  {
+    "id": "amphitheatre",
+    "category": "activity",
+    "name": {"sr": "Amfiteatar", "en": "Amphitheatre"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 2100, "y": 1880},
+    "status": "open"
+  },
+  {
+    "id": "playground",
+    "category": "family",
+    "name": {"sr": "Dječje igralište", "en": "Children's playground"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1400, "y": 1950},
+    "notes": {"sr": "TODO(data) uzrast", "en": "TODO(data) age range"},
+    "status": "open"
+  },
+  {
+    "id": "alpine-coaster",
+    "category": "activity",
+    "name": {"sr": "Alpine Coaster ORO", "en": "Alpine Coaster ORO"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 2750, "y": 1560},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "notes": {
+      "sr": "TODO(data) ograničenja (visina, uzrast, vrijeme)",
+      "en": "TODO(data) restrictions (height, age, weather)"
+    },
+    "status": "open"
+  },
+  {
+    "id": "falcon-fly",
+    "category": "activity",
+    "name": {"sr": "Falcon Fly", "en": "Falcon Fly"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 3050, "y": 2200},
+    "price": "TODO(data)",
+    "notes": {"sr": "TODO(data) ograničenja", "en": "TODO(data) restrictions"},
+    "status": "coming_soon"
+  },
+  {
+    "id": "pump-track",
+    "category": "activity",
+    "name": {"sr": "Pump track (Velo Experience)", "en": "Pump track (Velo Experience)"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1250, "y": 2300},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "bike-rental",
+    "category": "activity",
+    "name": {"sr": "Bike i e-bike ture i iznajmljivanje", "en": "Bike & e-bike tours and rental"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1500, "y": 1650},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "museum",
+    "category": "activity",
+    "name": {"sr": "Museum of Medieval Adventures", "en": "Museum of Medieval Adventures"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 2350, "y": 1640},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "hiking-trails",
+    "category": "trail",
+    "name": {"sr": "Pješačke staze (~2,5 km)", "en": "Hiking trails (~2.5 km)"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1900, "y": 1420},
+    "status": "open"
+  },
+  {
+    "id": "viewpoint-1",
+    "category": "viewpoint",
+    "name": {"sr": "Vidikovac 1", "en": "Viewpoint 1"},
+    "description": {"sr": "TODO(data) naziv i pogled", "en": "TODO(data) name and view"},
+    "pos": {"type": "px", "x": 1200, "y": 1680},
+    "status": "open"
+  },
+  {
+    "id": "viewpoint-2",
+    "category": "viewpoint",
+    "name": {"sr": "Vidikovac 2", "en": "Viewpoint 2"},
+    "description": {"sr": "TODO(data) naziv i pogled", "en": "TODO(data) name and view"},
+    "pos": {"type": "px", "x": 2950, "y": 1400},
+    "status": "open"
+  }
+]

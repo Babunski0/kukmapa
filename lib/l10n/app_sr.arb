@@ -1,5 +1,36 @@
 {
   "@@locale": "sr",
   "appTitle": "Kuk Mapa",
-  "mapLoadError": "Mapa nije mogla da se učita."
+  "mapLoadError": "Mapa nije mogla da se učita.",
+  "poisLoadError": "Sadržaji nisu mogli da se učitaju.",
+
+  "filterAll": "Sve",
+  "filterActivities": "Aktivnosti",
+  "filterFoodAndDrink": "Hrana i piće",
+  "filterFamily": "Porodica",
+  "filterTrailsAndViewpoints": "Staze i vidikovci",
+  "filterServices": "Usluge",
+
+  "categoryActivity": "Aktivnost",
+  "categoryFood": "Hrana i piće",
+  "categoryShop": "Prodavnica",
+  "categoryFamily": "Porodica",
+  "categoryTrail": "Staza",
+  "categoryViewpoint": "Vidikovac",
+  "categoryService": "Usluga",
+  "categoryTransport": "Prevoz",
+
+  "statusOpen": "Otvoreno",
+  "statusClosed": "Zatvoreno",
+  "statusComingSoon": "Uskoro",
+
+  "poiHours": "Radno vrijeme",
+  "poiPrice": "Cijena",
+  "poiNotes": "Napomene",
+  "infoComingSoon": "Informacija uskoro",
+
+  "poiListTitle": "Svi sadržaji",
+  "poiListTooltip": "Lista sadržaja",
+  "poiSearchHint": "Pretraga po nazivu",
+  "poiSearchEmpty": "Nema rezultata."
 }
