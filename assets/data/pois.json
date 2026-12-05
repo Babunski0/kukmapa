@@ -166,7 +166,7 @@
   {
     "id": "pump-track",
     "category": "activity",
-    "name": {"sr": "Pump track (Velo Experience)", "en": "Pump track (Velo Experience)"},
+    "name": {"sr": "Pump track", "en": "Pump track"},
     "description": {"sr": "TODO(data)", "en": "TODO(data)"},
     "pos": {"type": "px", "x": 1250, "y": 2300},
     "hours": "TODO(data)",
@@ -185,7 +185,7 @@
   {
     "id": "bike-rental",
     "category": "activity",
-    "name": {"sr": "Velo – iznajmljivanje bicikala", "en": "Velo – bike rental"},
+    "name": {"sr": "Velo Experience", "en": "Velo Experience"},
     "description": {"sr": "Iznajmljivanje bicikala.", "en": "Bike rental."},
     "pos": {"type": "px", "x": 1500, "y": 1650},
     "hours": "TODO(data)",
