@@ -21,10 +21,12 @@ projekta (označeno **[VLASNIK]**).
 ---
 
 ## Faza 1 – Placeholder mapa i pločice
-1. `tools/make_placeholder_map.py` (Pillow): generiše PNG ~4096×4096 sa mrežom, okvirom platoa i natpisom
-   "PLACEHOLDER", da se može raditi bez prave ilustracije.
-2. `tools/make_tiles.sh`: poziva `gdal2tiles.py --xyz -p raster -z 0-<max> -w none` i upisuje `map_meta.json`
-   (width, height, maxZoom, tileSize). Dokumentuj instalaciju GDAL-a u README.
+1. `tools/make_placeholder_map.dart` (paket `image`): generiše PNG ~4096×4096 sa mrežom, okvirom platoa i
+   natpisom "PLACEHOLDER", da se može raditi bez prave ilustracije.
+2. `tools/make_tiles.dart` (paket `image`): siječe sliku na pločice 256×256 u `assets/map/tiles/{z}/{x}/{y}.png`
+   za zoom 0..maxZoom (maxZoom = ceil(log2(max(w,h)/256))), isti raspored kao `gdal2tiles --xyz -p raster`
+   (rubne pločice dopunjene providnim pikselima), i upisuje `map_meta.json` (width, height, maxZoom, tileSize).
+   Pokretanje: `dart run tools/make_tiles.dart <slika.png>`. Dokumentuj u README. Bez Pythona i GDAL-a.
 3. `MapScreen` sa `FlutterMap`, `CrsSimple`, `TileLayer` + `AssetTileProvider`, kamera ograničena na granice
    slike, min/max zoom, bez rotacije za sada.
 4. Helper `RasterCoords` (piksel <-> LatLng) + unit testovi.
@@ -51,7 +53,8 @@ projekta (označeno **[VLASNIK]**).
 1. `control_points.json` (placeholder vrijednosti dok ne stignu stvarne).
 2. `AffineGeoTransform.fit(points)` – least squares u lokalnim metrima (ENU), `toPixel(lat, lon)`,
    `toLatLon(px, py)`, `rmsePx`. Testovi: poznata transformacija se vraća tačno; šum daje očekivan RMSE.
-3. `tools/check_control_points.py`: isti fit u Pythonu, ispis grešaka po tački (za provjeru terenskih podataka).
+3. `tools/check_control_points.dart`: koristi isti Dart kod za fit, ispisuje grešku po tački (za provjeru
+   terenskih podataka).
 4. POI se mogu zadati ili pikselima ili GPS-om (`pos.type: "px" | "gps"`); GPS se konvertuje kroz transformaciju.
 
 **Prihvatanje:** testovi prolaze, debug panel prikazuje RMSE.

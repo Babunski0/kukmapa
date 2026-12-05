@@ -14,7 +14,11 @@ Cilj prve verzije: **MVP demo** za prezentaciju operateru žičare (prije sezone
 ## Stack (fiksno, ne mijenjati bez pitanja)
 - Flutter stable, Dart 3, null-safety. Prvo Android, iOS mora da se builda.
 - Mapa: `flutter_map` sa `CrsSimple` (ne-geografska mapa) + `AssetTileProvider`. Pločice se generišu iz
-  jedne velike ilustracije (`gdal2tiles.py --xyz -p raster`).
+  jedne velike ilustracije Dart skriptom `tools/make_tiles.dart` (paket `image`), u istom XYZ rasporedu kao
+  `gdal2tiles --xyz -p raster`.
+- Alati u `tools/` su **isključivo Dart CLI skripte** (`dart run tools/<ime>.dart`), paket `image` kao
+  dev_dependency. **Bez Pythona, GDAL-a, Pillowa i bilo kakvih native biblioteka** – Windows Smart App Control
+  na razvojnom računaru blokira njihove DLL-ove.
 - Lokacija: `geolocator`.
 - State: `flutter_riverpod`. Navigacija: `go_router`.
 - Modeli: `json_serializable` (+ `build_runner`). Bez freezed osim ako zatražim.
@@ -44,7 +48,7 @@ assets/
   data/area.geojson        # poligon platoa Kuk (za "jesi li na Kuku")
   data/control_points.json # parovi {lat, lon, px, py} za georeferenciranje
   data/sim_routes/*.gpx    # snimljene/izmišljene rute za testiranje kod kuće
-tools/                     # Python skripte (make_placeholder_map, make_tiles, check_control_points)
+tools/                     # Dart CLI skripte (make_placeholder_map, make_tiles, check_control_points)
 docs/                      # IMPLEMENTATION_PLAN.md, DATA_FORMAT.md
 ```
 
