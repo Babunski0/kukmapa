@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "promenade",
+        "note": "TODO(data) placeholder, not surveyed"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [18.800378, 42.3986885],
+          [18.8003391, 42.3991704],
+          [18.8003132, 42.3994768],
+          [18.8002142, 42.4000371],
+          [18.8000206, 42.4004921],
+          [18.8006179, 42.4011286],
+          [18.799789, 42.4012959],
+          [18.7991454, 42.401362]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "west-loop",
+        "note": "TODO(data) placeholder, not surveyed"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [18.7995794, 42.3987723],
+          [18.7992844, 42.3992541],
+          [18.7989772, 42.3997783],
+          [18.7979813, 42.3999833],
+          [18.7980959, 42.4006694],
+          [18.7972219, 42.4004513]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "east",
+        "note": "TODO(data) placeholder, not surveyed"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [18.8003132, 42.3994768],
+          [18.8012262, 42.4001014],
+          [18.8021148, 42.4008105],
+          [18.8017588, 42.4015039],
+          [18.8022562, 42.4019454]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "falcon",
+        "note": "TODO(data) placeholder, not surveyed"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [18.8012262, 42.4001014],
+          [18.8020612, 42.3999129],
+          [18.8030412, 42.4003048]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tracks",
+        "note": "TODO(data) placeholder, not surveyed"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [18.7995794, 42.3987723],
+          [18.7984653, 42.3988457],
+          [18.7977485, 42.3991657],
+          [18.7971805, 42.3995114]
+        ]
+      }
+    }
+  ]
+}

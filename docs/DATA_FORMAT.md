@@ -118,12 +118,29 @@ tačka pogrešno izmjerena, skripta je imenuje („CHECK cpN ... Re-measure it."
 `control_points_data_test.dart` obara CI ako je greška veća od 5 m ili je tačka van ilustracije.
 U aplikaciji (debug build) isti podaci su u debug panelu (ikonica bube).
 
-## `assets/data/paths.geojson`, `area.geojson` (faza 4)
+## `assets/data/paths.geojson`, `area.geojson`
 
-Standardni GeoJSON u WGS84 (`[lon, lat]`):
+Standardni GeoJSON u WGS84 (`[lon, lat]`). Čita se `FeatureCollection`, `Feature` ili gola geometrija.
 
-- `paths.geojson` – `FeatureCollection` sa `LineString` stazama (za „snap" avatara na stazu)
-- `area.geojson` – `Polygon` platoa Kuk (za provjeru „jesi li na Kuku")
+- `paths.geojson` – `LineString` / `MultiLineString` staze. Avatar se „lijepi" na najbližu stazu ako je
+  GPS pozicija bliže od 20 m (`PathSnapper.defaultThreshold`).
+- `area.geojson` – `Polygon` / `MultiPolygon` platoa Kuk. Van njega (uz toleranciju = preciznost GPS-a)
+  avatar se ne prikazuje i pojavljuje se traka „Nisi na gornjoj stanici".
+
+`properties` se ne koriste (osim kao napomena za ljude).
+
+Trenutni fajlovi su **placeholder** (`TODO(data)`): nacrtani na placeholder mapi i pretvoreni u GPS preko
+kontrolnih tačaka (`dart run tools/make_placeholder_geodata.dart`). Zamijeniti snimljenim stazama i obodom
+platoa (npr. GPX snimak šetnje, ili izvoz iz geojson.io).
+
+## `assets/data/sim_routes/*.gpx`
+
+Rute za simulaciju lokacije kod kuće (debug panel → izvor „GPX"). Čitaju se `<trkpt>` i `<rtept>`
+tačke. Ako svaka tačka ima `<time>`, reprodukcija prati stvarno vrijeme snimka; inače se hoda brzinom
+1,4 m/s. Brzina reprodukcije 1×/5×/20×, na kraju se ruta ponavlja.
+
+Svaki `.gpx` u ovom folderu se automatski pojavi u debug panelu. Snimak prave šetnje (bilo koja
+aplikacija za snimanje rute, izvoz u GPX) samo se kopira ovdje.
 
 ## `assets/map/map_meta.json`
 

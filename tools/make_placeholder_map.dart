@@ -12,6 +12,8 @@ import 'dart:math' as math;
 
 import 'package:image/image.dart' as img;
 
+import 'src/placeholder_shapes.dart';
+
 final _paper = img.ColorRgb8(0xF3, 0xE6, 0xC8);
 final _gridMinor = img.ColorRgb8(0xE2, 0xD2, 0xAE);
 final _gridMajor = img.ColorRgb8(0xC9, 0xB3, 0x86);
@@ -47,15 +49,7 @@ void main(List<String> args) {
 /// Irregular blob roughly in the middle: the "plateau" outline.
 void _drawPlateau(img.Image image) {
   final s = image.width;
-  final c = s / 2;
-  const radii = [0.36, 0.40, 0.33, 0.38, 0.30, 0.35, 0.39, 0.31, 0.37, 0.34];
-  final vertices = <img.Point>[
-    for (var i = 0; i < radii.length; i++)
-      img.Point(
-        c + radii[i] * s * math.cos(2 * math.pi * i / radii.length),
-        c + radii[i] * s * 0.8 * math.sin(2 * math.pi * i / radii.length),
-      ),
-  ];
+  final vertices = [for (final p in plateauOutline(s)) img.Point(p.x, p.y)];
   img.fillPolygon(image, vertices: vertices, color: _plateau);
   final edge = math.max(3, s ~/ 512);
   for (var i = 0; i < vertices.length; i++) {

@@ -80,6 +80,23 @@ Provjera kontrolnih tačaka (RMSE, greška po tački, sumnjiva tačka):
 dart run tools/check_control_points.dart
 ```
 
+## Lokacija (razvoj kod kuće)
+
+Lokacija je isključena dok korisnik ne pritisne dugme lokacije; samo „dok se aplikacija koristi", ništa
+se ne šalje na mrežu. U debug buildu (ikonica bube) bira se izvor:
+
+- **GPS** – pravi telefon (`geolocator`).
+- **GPX** – reprodukcija rute iz `assets/data/sim_routes/`, brzina 1×/5×/20×.
+- **Tap** – tap na mapu postavlja poziciju.
+
+Debug build crta i staze iz `paths.geojson` (isprekidano), da se vidi na šta se avatar lijepi.
+Placeholder staze, obod platoa i rute: `dart run tools/make_placeholder_geodata.dart` (ponovo pokrenuti
+kad se promijene kontrolne tačke, dok ne stignu pravi podaci).
+
+Napomena za Android: ako je na telefonu isključeno Google-ovo „Location Accuracy", Google Play
+services može da ponudi da ga uključi. To je dijalog telefona, ne aplikacije; GPS radi i uz „No thanks".
+Emulator ne prima uvijek `adb emu geo fix`, zato za testiranje služe GPX i Tap izvori.
+
 ## Pravila
 
 - UI tekstovi samo kroz l10n (sr + en); kod i komentari na engleskom.

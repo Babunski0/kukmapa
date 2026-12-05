@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="tools/make_placeholder_geodata.dart" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>leave_plateau</name>
+    <desc>TODO(data) placeholder, not surveyed. West viewpoint, off the plateau and back (shows the "not at the upper station" banner).</desc></metadata>
+  <trk><name>leave_plateau</name><trkseg>
+    <trkpt lat="42.4006694" lon="18.7980959"/>
+    <trkpt lat="42.4004513" lon="18.7972219"/>
+    <trkpt lat="42.4002267" lon="18.7954129"/>
+    <trkpt lat="42.4001309" lon="18.7943476"/>
+    <trkpt lat="42.4002267" lon="18.7954129"/>
+    <trkpt lat="42.4004513" lon="18.7972219"/>
+  </trkseg></trk>
+</gpx>

@@ -1,0 +1,2 @@
+/* Shown by iOS when the app asks for location access. */
+"NSLocationWhenInUseUsageDescription" = "Your position is shown on the map of the upper station while the app is open. It never leaves your phone.";

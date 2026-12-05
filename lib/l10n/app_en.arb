@@ -79,5 +79,96 @@
         "type": "String"
       }
     }
+  },
+  "locationShowMe": "Show my location",
+  "locationCenter": "Center on me",
+  "locationRationaleTitle": "Show where you are?",
+  "locationRationaleBody": "The app uses your location only while it is open, to show you on the map of the upper station. Your location never leaves your phone.",
+  "locationRationaleContinue": "Continue",
+  "locationRationaleLater": "Not now",
+  "locationServiceOff": "Location is turned off on this phone.",
+  "locationTurnOn": "Turn on",
+  "locationDenied": "The app has no access to your location.",
+  "locationAllow": "Allow",
+  "locationOpenSettings": "Settings",
+  "locationNotOnKuk": "You are not at the upper station. You can still explore the map.",
+  "locationSearching": "Looking for your position…",
+  "debugLocationTitle": "Location",
+  "debugSourceGps": "GPS",
+  "debugSourceGpx": "GPX",
+  "debugSourceTap": "Tap",
+  "debugSpeed": "Replay speed",
+  "debugSnap": "Snap to trails",
+  "debugTapHint": "Tap the map to place yourself.",
+  "debugNoFix": "No position yet.",
+  "debugOnKukYes": "On the plateau",
+  "debugOnKukNo": "Off the plateau",
+  "locationWeakSignal": "Weak GPS signal (±{meters} m).",
+  "@locationWeakSignal": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "debugStatus": "Status: {status}",
+  "@debugStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "debugFixLatLon": "Lat, lon: {value}",
+  "@debugFixLatLon": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "debugFixAccuracy": "Accuracy: ±{meters} m, speed {speed} m/s, heading {heading}",
+  "@debugFixAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      },
+      "heading": {
+        "type": "String"
+      }
+    }
+  },
+  "debugFixPixel": "Pixel: {value}",
+  "@debugFixPixel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "debugTrailDistance": "{meters} m from the nearest trail",
+  "@debugTrailDistance": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "debugRoute": "Route: {name}",
+  "@debugRoute": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@locationRationaleBody": {
+    "description": "Shown before the system location permission dialog."
+  },
+  "@locationNotOnKuk": {
+    "description": "Banner when the user is outside the plateau of the upper cable car station."
   }
 }

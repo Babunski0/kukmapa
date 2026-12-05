@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lovcen_mapa/app/app.dart';
+import 'package:lovcen_mapa/core/geo/area_zone.dart';
 import 'package:lovcen_mapa/core/geo/control_point.dart';
+import 'package:lovcen_mapa/core/location/location_source.dart';
 import 'package:lovcen_mapa/features/map/georef.dart';
 import 'package:lovcen_mapa/features/map/map_meta.dart';
+import 'package:lovcen_mapa/features/map/user_location.dart';
 import 'package:lovcen_mapa/features/poi/model/poi.dart';
 import 'package:lovcen_mapa/features/poi/poi_repository.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,12 +42,30 @@ final testControlPoints = parseControlPoints('''
 ]
 ''');
 
+/// Test plateau: lat 42.39..42.41, lon 18.79..18.81 = pixels 1000..3000.
+final testArea = AreaZone([
+  [
+    [
+      (lat: 42.39, lon: 18.79),
+      (lat: 42.39, lon: 18.81),
+      (lat: 42.41, lon: 18.81),
+      (lat: 42.41, lon: 18.79),
+    ],
+  ],
+]);
+
+/// One east-west trail through the middle (pixel row 2000).
+const testTrails = [
+  [(lat: 42.40, lon: 18.79), (lat: 42.40, lon: 18.81)],
+];
+
 Future<void> pumpApp(
   WidgetTester tester, {
   Locale? locale,
   Future<MapMeta> Function()? loadMeta,
   Future<List<Poi>> Function()? loadPois,
   Future<List<ControlPoint>> Function()? loadControlPoints,
+  LocationSource? locationSource,
 }) async {
   // Typical phone in portrait (400x866 logical px).
   tester.view.physicalSize = const Size(1080, 2340);
@@ -63,6 +84,12 @@ Future<void> pumpApp(
         controlPointsProvider.overrideWith(
           (ref) => loadControlPoints?.call() ?? Future.value(testControlPoints),
         ),
+        areaZoneProvider.overrideWith((ref) => Future.value(testArea)),
+        trailsProvider.overrideWith((ref) => Future.value(testTrails)),
+        if (locationSource != null)
+          locationSourceProvider.overrideWith(
+            (ref) => Future.value(locationSource),
+          ),
       ],
       child: KukMapApp(locale: locale),
     ),

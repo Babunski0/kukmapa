@@ -1,0 +1,2 @@
+/* Prikazuje iOS kada aplikacija traži pristup lokaciji. */
+"NSLocationWhenInUseUsageDescription" = "Tvoja pozicija se prikazuje na mapi gornje stanice dok je aplikacija otvorena. Nikad ne napušta tvoj telefon.";

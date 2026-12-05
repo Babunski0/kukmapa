@@ -5,11 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/geo/geo_transform.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../map/georef.dart';
+import '../map/user_location.dart';
 
 /// Developer tools; shown only in debug builds.
-///
-/// TODO(phase4): location source picker, raw lat/lon, accuracy, pixel,
-/// snap on/off.
 const debugPanelEnabled = kDebugMode;
 
 Future<void> showDebugPanel(BuildContext context) => showModalBottomSheet<void>(
@@ -42,6 +40,8 @@ class DebugPanel extends StatelessWidget {
               ?.copyWith(fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 16),
+        const LocationDebugSection(),
+        const Divider(height: 32),
         const GeorefDebugSection(),
       ],
     );
@@ -122,6 +122,144 @@ class _FitDetails extends StatelessWidget {
             ),
             subtitle: r.point.note.isEmpty ? null : Text(r.point.note),
           ),
+      ],
+    );
+  }
+}
+
+/// Location source picker (GPS / GPX replay / tap), replay options, snap
+/// switch and a live readout of the latest fix.
+class LocationDebugSection extends ConsumerWidget {
+  const LocationDebugSection({super.key});
+
+  static const speeds = [1.0, 5.0, 20.0];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final settings = ref.watch(locationSettingsProvider);
+    final routes = ref.watch(simRoutesProvider).value ?? const <String>[];
+    final state = ref.watch(userLocationProvider);
+    final position = ref.watch(userPositionProvider);
+    void update(LocationSettings s) =>
+        ref.read(locationSettingsProvider.notifier).update(s);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.debugLocationTitle,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 8),
+        SegmentedButton<LocationSourceKind>(
+          segments: [
+            ButtonSegment(
+              value: LocationSourceKind.gps,
+              label: Text(l10n.debugSourceGps),
+              icon: const Icon(Icons.gps_fixed),
+            ),
+            ButtonSegment(
+              value: LocationSourceKind.gpxReplay,
+              label: Text(l10n.debugSourceGpx),
+              icon: const Icon(Icons.route_outlined),
+            ),
+            ButtonSegment(
+              value: LocationSourceKind.manualTap,
+              label: Text(l10n.debugSourceTap),
+              icon: const Icon(Icons.touch_app_outlined),
+            ),
+          ],
+          selected: {settings.kind},
+          onSelectionChanged: (s) {
+            update(settings.copyWith(kind: s.first));
+            // Simulated sources need no permission: start right away.
+            if (s.first != LocationSourceKind.gps) {
+              ref.read(locationEnabledProvider.notifier).set(true);
+            }
+          },
+        ),
+        if (settings.kind == LocationSourceKind.gpxReplay &&
+            routes.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          DropdownButton<String>(
+            key: const ValueKey('debug-route'),
+            isExpanded: true,
+            value: settings.route ?? routes.first,
+            items: [
+              for (final r in routes)
+                DropdownMenuItem(
+                  value: r,
+                  child: Text(
+                    l10n.debugRoute(
+                      r.substring(simRoutesDir.length).replaceAll('.gpx', ''),
+                    ),
+                  ),
+                ),
+            ],
+            onChanged: (r) => update(settings.copyWith(route: r)),
+          ),
+          Text(l10n.debugSpeed, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 4),
+          SegmentedButton<double>(
+            segments: [
+              for (final v in speeds)
+                ButtonSegment(value: v, label: Text('${v.round()}×')),
+            ],
+            selected: {settings.speed},
+            onSelectionChanged: (s) =>
+                update(settings.copyWith(speed: s.first)),
+          ),
+        ],
+        if (settings.kind == LocationSourceKind.manualTap) ...[
+          const SizedBox(height: 8),
+          Text(l10n.debugTapHint),
+        ],
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.debugSnap),
+          value: settings.snapToTrails,
+          onChanged: (v) => update(settings.copyWith(snapToTrails: v)),
+        ),
+        Text(
+          l10n.debugStatus(
+            !state.enabled ? 'off' : state.availability?.name ?? '…',
+          ),
+        ),
+        if (position == null)
+          Text(l10n.debugNoFix)
+        else ...[
+          Text(
+            l10n.debugFixLatLon(
+              '${position.fix.lat.toStringAsFixed(6)}, '
+              '${position.fix.lon.toStringAsFixed(6)}',
+            ),
+          ),
+          Text(
+            l10n.debugFixAccuracy(
+              position.fix.accuracy.toStringAsFixed(1),
+              position.fix.speed?.toStringAsFixed(1) ?? '–',
+              position.fix.heading == null
+                  ? '–'
+                  : '${position.fix.heading!.round()}°',
+            ),
+          ),
+          if (position.pixel case final px?)
+            Text(
+              l10n.debugFixPixel(
+                '${px.x.toStringAsFixed(0)}, ${px.y.toStringAsFixed(0)}',
+              ),
+            ),
+          if (position.trailDistance case final d?)
+            Text(
+              '${l10n.debugTrailDistance(d.toStringAsFixed(1))}'
+              '${position.snapped ? ' ✓' : ''}',
+            ),
+          Text(position.onKuk ? l10n.debugOnKukYes : l10n.debugOnKukNo),
+        ],
       ],
     );
   }
