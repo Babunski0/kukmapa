@@ -1,7 +1,11 @@
 // Cuts a large map illustration into XYZ tiles for flutter_map.
 //
 // Usage (from the project root):
-//   dart run tools/make_tiles.dart <image.png>
+//   dart run tools/make_tiles.dart <image.png> [--attribution "text"]
+//
+// --attribution: credit the app shows on the map, required when the image
+// is derived from licensed data (OpenStreetMap: "© OpenStreetMap
+// contributors").
 //
 // Writes assets/map/tiles/{z}/{x}/{y}.png, assets/map/map_meta.json and the
 // list of tile folders in pubspec.yaml. Same layout as
@@ -19,11 +23,22 @@ const _metaFile = 'assets/map/map_meta.json';
 const _pubspec = 'pubspec.yaml';
 
 void main(List<String> args) {
-  if (args.length != 1 || args.first == '-h' || args.first == '--help') {
-    print('Usage: dart run tools/make_tiles.dart <image.png>');
-    exit(args.length == 1 ? 0 : 64);
+  final attrAt = args.indexOf('--attribution');
+  final attribution = attrAt >= 0 && attrAt + 1 < args.length
+      ? args[attrAt + 1]
+      : null;
+  final rest = [
+    for (var i = 0; i < args.length; i++)
+      if (attrAt < 0 || (i != attrAt && i != attrAt + 1)) args[i],
+  ];
+  if (rest.length != 1 || rest.first == '-h' || rest.first == '--help') {
+    print(
+      'Usage: dart run tools/make_tiles.dart <image.png> '
+      '[--attribution "text"]',
+    );
+    exit(rest.length == 1 ? 0 : 64);
   }
-  final input = File(args.first);
+  final input = File(rest.first);
   if (!input.existsSync()) {
     stderr.writeln('File not found: ${input.path}');
     exit(66);
@@ -41,7 +56,11 @@ void main(List<String> args) {
   }
 
   final watch = Stopwatch()..start();
-  final meta = writeTiles(source, Directory(_tilesDir), log: print);
+  final meta = writeTiles(
+    source,
+    Directory(_tilesDir),
+    log: print,
+  ).withAttribution(attribution);
   writeMeta(meta, File(_metaFile));
 
   final pubspec = File(_pubspec);

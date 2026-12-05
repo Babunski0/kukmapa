@@ -47,6 +47,7 @@ class MapMetaData {
     required this.height,
     required this.maxZoom,
     required this.tileSize,
+    this.attribution,
   });
 
   final int width;
@@ -54,11 +55,23 @@ class MapMetaData {
   final int maxZoom;
   final int tileSize;
 
+  /// Credit the app must show for the map image (e.g. OpenStreetMap).
+  final String? attribution;
+
+  MapMetaData withAttribution(String? text) => MapMetaData(
+    width: width,
+    height: height,
+    maxZoom: maxZoom,
+    tileSize: tileSize,
+    attribution: text,
+  );
+
   Map<String, Object> toJson() => {
     'width': width,
     'height': height,
     'maxZoom': maxZoom,
     'tileSize': tileSize,
+    'attribution': ?attribution,
   };
 }
 

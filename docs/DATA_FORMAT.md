@@ -27,8 +27,9 @@ Vrijednost koja počinje sa `TODO(data)` se u aplikaciji prikazuje kao „Inform
 Ako georeferenciranje ne uspije (premalo ili neispravne kontrolne tačke), tačke sa `gps` se ne crtaju,
 a tačke sa `px` rade normalno. Greška se vidi u debug panelu.
 
-> Sve trenutne `px` pozicije u `pois.json` su **placeholder** (izmišljene tačke na placeholder mapi).
-> Kad stigne prava ilustracija, sve se moraju ponovo izmjeriti – `TODO(data)`.
+> Pozicije u `pois.json`: sadržaji koji postoje na OpenStreetMap-u imaju `gps` poziciju iz OSM-a
+> (gornja stanica, Forza Kuk, Montebar, Hard Rock, Velo, igralište, amfiteatar, bob, pump track, WC,
+> dva vidikovca). Ostali imaju **približnu** `px` poziciju blizu stanice – `TODO(data)`, provjeriti na terenu.
 
 ## `assets/data/pois.json`
 
@@ -97,8 +98,8 @@ Minimum 3, preporuka 5–6, raspoređene po ivicama platoa (ne u jednoj liniji).
 | `px`, `py` | broj | piksel na originalnoj ilustraciji |
 | `note` | string | gdje je tačka (za onoga ko mjeri), neobavezno |
 
-Trenutni fajl je **placeholder** (`TODO(data)`): tačke su izmišljene da bi transformacija radila.
-Zamijeniti ih stvarnim mjerenjima.
+Trenutne tačke (`TODO(data)`) izračunava `tools/make_osm_map.dart` iz projekcije privremene OSM mape, pa su
+tačne za nju. Za pravu ilustraciju treba ih izmjeriti na terenu.
 
 Kako izmjeriti tačku:
 
@@ -129,9 +130,8 @@ Standardni GeoJSON u WGS84 (`[lon, lat]`). Čita se `FeatureCollection`, `Featur
 
 `properties` se ne koriste (osim kao napomena za ljude).
 
-Trenutni fajlovi su **placeholder** (`TODO(data)`): nacrtani na placeholder mapi i pretvoreni u GPS preko
-kontrolnih tačaka (`dart run tools/make_placeholder_geodata.dart`). Zamijeniti snimljenim stazama i obodom
-platoa (npr. GPX snimak šetnje, ili izvoz iz geojson.io).
+Trenutno ih pravi `tools/make_osm_map.dart`: staze su prave OSM staze (© OpenStreetMap contributors), a obod
+platoa je približan (`TODO(data)`: omotač svih sadržaja + 25 m). Obod zamijeniti snimljenim (GPX šetnja po ivici).
 
 ## `assets/data/sim_routes/*.gpx`
 
@@ -147,5 +147,7 @@ aplikacija za snimanje rute, izvoz u GPX) samo se kopira ovdje.
 Generiše `dart run tools/make_tiles.dart`. Ne mijenja se ručno.
 
 ```json
-{"width": 4096, "height": 4096, "maxZoom": 4, "tileSize": 256}
+{"width": 4096, "height": 4096, "maxZoom": 4, "tileSize": 256, "attribution": "© OpenStreetMap contributors"}
 ```
+
+`attribution` (neobavezno) se prikazuje na mapi; obavezno dok je mapa izvedena iz OSM podataka.

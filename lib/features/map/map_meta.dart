@@ -20,6 +20,7 @@ class MapMeta {
     required this.height,
     required this.maxZoom,
     required this.tileSize,
+    this.attribution,
   });
 
   factory MapMeta.fromJson(Map<String, dynamic> json) =>
@@ -29,6 +30,10 @@ class MapMeta {
   final int height;
   final int maxZoom;
   final int tileSize;
+
+  /// Credit for the map image the app must show (licence of the source
+  /// data, e.g. OpenStreetMap); `null` for our own artwork.
+  final String? attribution;
 
   RasterCoords get rasterCoords =>
       RasterCoords(width: width, height: height, maxZoom: maxZoom);

@@ -30,14 +30,13 @@ void main() {
     parseGeoJsonPolygons(File(areaAsset).readAsStringSync()),
   );
 
-  test('trails lie on the illustration', () {
+  test('every trail reaches the illustration', () {
     final trails = parseGeoJsonLines(File(pathsAsset).readAsStringSync());
     expect(trails, isNotEmpty);
     for (final t in trails) {
       expect(t.length, greaterThanOrEqualTo(2));
-      for (final p in t) {
-        expect(onMap(p.lat, p.lon), isTrue, reason: '$p');
-      }
+      // OSM ways may run on beyond the map edge; they must cross it.
+      expect(t.any((p) => onMap(p.lat, p.lon)), isTrue, reason: '$t');
     }
   });
 
@@ -46,8 +45,10 @@ void main() {
     expect(polygons, isNotEmpty);
     final station = parsePois(File(poisAsset).readAsStringSync())
         .singleWhere((p) => p.id == 'upper-station');
-    final px = station.pos as PixelPosition;
-    final gps = fit.toLatLon(px.x, px.y);
+    final gps = switch (station.pos) {
+      PixelPosition(:final x, :final y) => fit.toLatLon(x, y),
+      GpsPosition(:final lat, :final lon) => (lat: lat, lon: lon),
+    };
     expect(area.contains(gps.lat, gps.lon), isTrue);
   });
 

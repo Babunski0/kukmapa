@@ -37,6 +37,19 @@ Modeli sa `json_serializable` (generisani `*.g.dart` fajlovi su u repozitorijumu
 dart run build_runner build --delete-conflicting-outputs
 ```
 
+## Privremena mapa iz OpenStreetMap-a
+
+Dok ne stigne naručena ilustracija, mapa je stilizovani crtež platoa iz OpenStreetMap podataka
+(© OpenStreetMap contributors, ODbL). Detalji i osvježavanje: [tools/osm/README.md](tools/osm/README.md).
+
+```
+dart run tools/make_osm_map.dart
+dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors"
+```
+
+`make_osm_map.dart` piše i kontrolne tačke (tačne, jer je projekcija poznata), staze iz OSM-a,
+obod platoa i simulirane šetnje po stvarnim stazama.
+
 ## Generisanje pločica mape
 
 Mapa je jedna velika ilustracija isječena na pločice 256×256 (`assets/map/tiles/{z}/{x}/{y}.png`)
@@ -90,8 +103,7 @@ se ne šalje na mrežu. U debug buildu (ikonica bube) bira se izvor:
 - **Tap** – tap na mapu postavlja poziciju.
 
 Debug build crta i staze iz `paths.geojson` (isprekidano), da se vidi na šta se avatar lijepi.
-Placeholder staze, obod platoa i rute: `dart run tools/make_placeholder_geodata.dart` (ponovo pokrenuti
-kad se promijene kontrolne tačke, dok ne stignu pravi podaci).
+Staze, obod platoa i rute trenutno pravi `tools/make_osm_map.dart` iz OpenStreetMap podataka.
 
 Napomena za Android: ako je na telefonu isključeno Google-ovo „Location Accuracy", Google Play
 services može da ponudi da ga uključi. To je dijalog telefona, ne aplikacije; GPS radi i uz „No thanks".

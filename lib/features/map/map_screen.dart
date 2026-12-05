@@ -376,6 +376,7 @@ class IllustratedMap extends StatelessWidget {
               tileBounds: coords.bounds,
             ),
             ...layers,
+            if (meta.attribution case final credit?) MapCredit(text: credit),
           ],
         );
       },
@@ -411,4 +412,28 @@ class TrailsDebugLayer extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Licence credit for the map image (bottom left, below the banners).
+class MapCredit extends StatelessWidget {
+  const MapCredit({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.bottomLeft,
+    child: Container(
+      margin: const EdgeInsets.all(2),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        color: AppColors.parchment.withValues(alpha: 0.85),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 10, color: AppColors.bark),
+      ),
+    ),
+  );
 }
