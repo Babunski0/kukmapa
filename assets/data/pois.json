@@ -65,33 +65,58 @@
     "status": "open"
   },
   {
-    "id": "restaurant-1",
+    "id": "forza-kuk",
     "category": "food",
-    "name": {"sr": "Restoran", "en": "Restaurant"},
-    "description": {"sr": "TODO(data) naziv i opis", "en": "TODO(data) name and description"},
+    "name": {"sr": "Forza Kuk", "en": "Forza Kuk"},
+    "description": {"sr": "Restoran.", "en": "Restaurant."},
     "pos": {"type": "px", "x": 2450, "y": 2150},
     "hours": "TODO(data)",
     "price": "TODO(data)",
     "status": "open"
   },
   {
-    "id": "bar-1",
+    "id": "montebar",
     "category": "food",
-    "name": {"sr": "Bar", "en": "Bar"},
-    "description": {"sr": "TODO(data) naziv i opis", "en": "TODO(data) name and description"},
+    "name": {"sr": "Montebar", "en": "Montebar"},
+    "description": {"sr": "Kafić i bar.", "en": "Café and bar."},
     "pos": {"type": "px", "x": 1700, "y": 2120},
     "hours": "TODO(data)",
     "price": "TODO(data)",
     "status": "open"
   },
   {
-    "id": "aerobar",
+    "id": "frozen-banana",
     "category": "food",
-    "name": {"sr": "Aerobar", "en": "Aerobar"},
-    "description": {
-      "sr": "TODO(data) provjeriti kategoriju (bar ili atrakcija)",
-      "en": "TODO(data) check category (bar or attraction)"
-    },
+    "name": {"sr": "Frozen Banana", "en": "Frozen Banana"},
+    "description": {"sr": "Poslastičarnica.", "en": "Dessert shop."},
+    "pos": {"type": "px", "x": 1950, "y": 2200},
+    "hours": "TODO(data)",
+    "price": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "hard-rock",
+    "category": "shop",
+    "name": {"sr": "Hard Rock", "en": "Hard Rock"},
+    "description": {"sr": "Butik.", "en": "Boutique."},
+    "pos": {"type": "px", "x": 2350, "y": 2420},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "eagle-stone",
+    "category": "shop",
+    "name": {"sr": "Eagle Stone", "en": "Eagle Stone"},
+    "description": {"sr": "Butik.", "en": "Boutique."},
+    "pos": {"type": "px", "x": 2700, "y": 2300},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
+    "id": "aerobar",
+    "category": "activity",
+    "name": {"sr": "Aero bar", "en": "Aero bar"},
+    "description": {"sr": "Atrakcija.", "en": "Attraction."},
     "pos": {"type": "px", "x": 2800, "y": 1900},
     "hours": "TODO(data)",
     "price": "TODO(data)",
@@ -117,8 +142,8 @@
   {
     "id": "alpine-coaster",
     "category": "activity",
-    "name": {"sr": "Alpine Coaster ORO", "en": "Alpine Coaster ORO"},
-    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "name": {"sr": "Bob – Alpine Coaster ORO", "en": "Alpine Coaster ORO"},
+    "description": {"sr": "Atrakcija – bob staza.", "en": "Attraction – alpine coaster."},
     "pos": {"type": "px", "x": 2750, "y": 1560},
     "hours": "TODO(data)",
     "price": "TODO(data)",
@@ -132,7 +157,7 @@
     "id": "falcon-fly",
     "category": "activity",
     "name": {"sr": "Falcon Fly", "en": "Falcon Fly"},
-    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "description": {"sr": "Atrakcija.", "en": "Attraction."},
     "pos": {"type": "px", "x": 3050, "y": 2200},
     "price": "TODO(data)",
     "notes": {"sr": "TODO(data) ograničenja", "en": "TODO(data) restrictions"},
@@ -149,10 +174,19 @@
     "status": "open"
   },
   {
+    "id": "skate-track",
+    "category": "activity",
+    "name": {"sr": "Staza za skejtbordovanje", "en": "Skateboard track"},
+    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "pos": {"type": "px", "x": 1100, "y": 2100},
+    "hours": "TODO(data)",
+    "status": "open"
+  },
+  {
     "id": "bike-rental",
     "category": "activity",
-    "name": {"sr": "Bike i e-bike ture i iznajmljivanje", "en": "Bike & e-bike tours and rental"},
-    "description": {"sr": "TODO(data)", "en": "TODO(data)"},
+    "name": {"sr": "Velo – iznajmljivanje bicikala", "en": "Velo – bike rental"},
+    "description": {"sr": "Iznajmljivanje bicikala.", "en": "Bike rental."},
     "pos": {"type": "px", "x": 1500, "y": 1650},
     "hours": "TODO(data)",
     "price": "TODO(data)",

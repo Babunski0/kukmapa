@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lovcen_mapa/features/map/map_meta.dart';
+import 'package:lovcen_mapa/features/poi/model/localized_text.dart';
 import 'package:lovcen_mapa/features/poi/model/poi.dart';
 import 'package:lovcen_mapa/features/poi/poi_filter.dart';
 import 'package:lovcen_mapa/features/poi/poi_repository.dart';
@@ -22,8 +23,12 @@ void main() {
         'alpine-coaster',
         'falcon-fly',
         'aerobar',
-        'restaurant-1',
-        'bar-1',
+        'forza-kuk',
+        'montebar',
+        'frozen-banana',
+        'hard-rock',
+        'eagle-stone',
+        'skate-track',
         'bazaar',
         'playground',
         'amphitheatre',
@@ -50,6 +55,32 @@ void main() {
         expect(x, inInclusiveRange(0, meta.width), reason: poi.id);
         expect(y, inInclusiveRange(0, meta.height), reason: poi.id);
       }
+    }
+  });
+
+  test('TODO(data) only at the start of a text (else users would see it)', () {
+    for (final poi in pois) {
+      final texts = [
+        poi.name,
+        poi.description,
+        poi.hours,
+        poi.price,
+        poi.notes,
+      ].nonNulls.expand((t) => t.all);
+      for (final text in texts) {
+        if (text.contains(LocalizedText.placeholderMarker)) {
+          expect(
+            text.trimLeft().startsWith(LocalizedText.placeholderMarker),
+            isTrue,
+            reason: '${poi.id}: "$text"',
+          );
+        }
+      }
+      expect(
+        poi.name.all.any((n) => n.contains(LocalizedText.placeholderMarker)),
+        isFalse,
+        reason: '${poi.id}: names are always shown as-is',
+      );
     }
   });
 
