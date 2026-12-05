@@ -39,10 +39,6 @@ void main() {
         'ticket-office',
       ]),
     );
-    expect(
-      pois.where((p) => p.status == PoiStatus.comingSoon).map((p) => p.id),
-      containsAll(['falcon-fly', 'aerobar']),
-    );
   });
 
   test('every POI has sr and en names and sits inside the map', () {

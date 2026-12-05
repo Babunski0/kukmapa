@@ -95,7 +95,7 @@
     "pos": {"type": "px", "x": 2800, "y": 1900},
     "hours": "TODO(data)",
     "price": "TODO(data)",
-    "status": "coming_soon"
+    "status": "open"
   },
   {
     "id": "amphitheatre",
@@ -136,7 +136,7 @@
     "pos": {"type": "px", "x": 3050, "y": 2200},
     "price": "TODO(data)",
     "notes": {"sr": "TODO(data) ograničenja", "en": "TODO(data) restrictions"},
-    "status": "coming_soon"
+    "status": "open"
   },
   {
     "id": "pump-track",
