@@ -1,5 +1,5 @@
 {
   "@@locale": "sr",
   "appTitle": "Kuk Mapa",
-  "mapPlaceholder": "Ovdje će biti mapa."
+  "mapLoadError": "Mapa nije mogla da se učita."
 }

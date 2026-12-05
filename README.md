@@ -11,7 +11,7 @@ Kontekst projekta: [CLAUDE.md](CLAUDE.md) · plan po fazama: [docs/IMPLEMENTATIO
 - Flutter stable (testirano na 3.50.1, Dart 3.14)
 - Za Android: Android Studio (SDK + emulator), pa `flutter doctor --android-licenses`
 - Za iOS: macOS sa Xcode-om
-- Za alate u `tools/`: Python 3 (+ Pillow, GDAL – vidi dolje)
+- Alati u `tools/` su Dart skripte – ne treba ništa dodatno (bez Pythona i GDAL-a)
 
 ## Pokretanje
 
@@ -31,7 +31,7 @@ flutter test
 Prevodi su u `lib/l10n/app_sr.arb` (srpski, latinica) i `lib/l10n/app_en.arb` (engleski).
 Dart kod se generiše automatski pri `flutter pub get` / `flutter run` (ili ručno: `flutter gen-l10n`).
 
-Modeli sa `json_serializable` (od faze 2):
+Modeli sa `json_serializable` (generisani `*.g.dart` fajlovi su u repozitorijumu; poslije izmjene modela):
 
 ```powershell
 dart run build_runner build --delete-conflicting-outputs
@@ -40,10 +40,28 @@ dart run build_runner build --delete-conflicting-outputs
 ## Generisanje pločica mape
 
 Mapa je jedna velika ilustracija isječena na pločice 256×256 (`assets/map/tiles/{z}/{x}/{y}.png`)
-uz `assets/map/map_meta.json` (širina, visina, maxZoom, tileSize).
+uz `assets/map/map_meta.json` (širina, visina, maxZoom, tileSize). Raspored je isti kao kod
+`gdal2tiles --xyz -p raster`: na `maxZoom = ceil(log2(max(w, h) / 256))` jedan piksel pločice je jedan
+piksel ilustracije, svaki niži zoom je upola manji, `y` ide odozgo, a rubne pločice su dopunjene
+providnim pikselima. Sve se radi Dart skriptama (paket `image`), bez Pythona i GDAL-a.
 
-> TODO(phase1): skripte `tools/make_placeholder_map.py` i `tools/make_tiles.sh`
-> i uputstvo za instalaciju GDAL-a (`gdal2tiles.py --xyz -p raster`).
+Svi alati se pokreću iz korijena projekta:
+
+```powershell
+# 1) (opciono) placeholder ilustracija 4096×4096 -> build/placeholder_map.png
+dart run tools/make_placeholder_map.dart
+
+# 2) isijeci sliku na pločice; ažurira i map_meta.json i listu foldera u pubspec.yaml
+dart run tools/make_tiles.dart build/placeholder_map.png
+```
+
+Za pravu ilustraciju: `dart run tools/make_tiles.dart putanja/do/ilustracija.png`, pa `flutter run`.
+Skripta briše stare pločice. Flutter traži da svaki folder sa asset-ima bude naveden u `pubspec.yaml`,
+pa skripta sama prepisuje blok između `# BEGIN generated map tiles` i `# END generated map tiles`
+(ne mijenjaj ga ručno).
+
+Koordinate POI-ja i kontrolnih tačaka zadaju se u pikselima originalne ilustracije (gornji lijevi
+ugao je 0,0). Placeholder mapa ima mrežu sa ispisanim pikselima na svakih 512 px.
 
 ## Pravila
 

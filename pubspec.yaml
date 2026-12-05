@@ -27,9 +27,44 @@ dev_dependencies:
   build_runner: ^2.17.1
   json_serializable: ^6.15.2
   mocktail: ^1.0.5
+  image: ^4.13.1
 
 flutter:
   uses-material-design: true
   generate: true
-  # Asset folders are added in the phase that first puts files in them
-  # (map tiles in phase 1, data in phase 2).
+  assets:
+    - assets/map/map_meta.json
+    # Tile folders below are rewritten by `dart run tools/make_tiles.dart`.
+    # BEGIN generated map tiles (tools/make_tiles.dart)
+    - assets/map/tiles/0/0/
+    - assets/map/tiles/1/0/
+    - assets/map/tiles/1/1/
+    - assets/map/tiles/2/0/
+    - assets/map/tiles/2/1/
+    - assets/map/tiles/2/2/
+    - assets/map/tiles/2/3/
+    - assets/map/tiles/3/0/
+    - assets/map/tiles/3/1/
+    - assets/map/tiles/3/2/
+    - assets/map/tiles/3/3/
+    - assets/map/tiles/3/4/
+    - assets/map/tiles/3/5/
+    - assets/map/tiles/3/6/
+    - assets/map/tiles/3/7/
+    - assets/map/tiles/4/0/
+    - assets/map/tiles/4/1/
+    - assets/map/tiles/4/2/
+    - assets/map/tiles/4/3/
+    - assets/map/tiles/4/4/
+    - assets/map/tiles/4/5/
+    - assets/map/tiles/4/6/
+    - assets/map/tiles/4/7/
+    - assets/map/tiles/4/8/
+    - assets/map/tiles/4/9/
+    - assets/map/tiles/4/10/
+    - assets/map/tiles/4/11/
+    - assets/map/tiles/4/12/
+    - assets/map/tiles/4/13/
+    - assets/map/tiles/4/14/
+    - assets/map/tiles/4/15/
+    # END generated map tiles
