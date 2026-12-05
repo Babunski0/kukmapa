@@ -3,14 +3,12 @@
   "appTitle": "Kuk Mapa",
   "mapLoadError": "Mapa nije mogla da se učita.",
   "poisLoadError": "Sadržaji nisu mogli da se učitaju.",
-
   "filterAll": "Sve",
   "filterActivities": "Aktivnosti",
   "filterFoodAndDrink": "Hrana i piće",
   "filterFamily": "Porodica",
   "filterTrailsAndViewpoints": "Staze i vidikovci",
   "filterServices": "Usluge",
-
   "categoryActivity": "Aktivnost",
   "categoryFood": "Hrana i piće",
   "categoryShop": "Prodavnica",
@@ -19,18 +17,21 @@
   "categoryViewpoint": "Vidikovac",
   "categoryService": "Usluga",
   "categoryTransport": "Prevoz",
-
   "statusOpen": "Otvoreno",
   "statusClosed": "Zatvoreno",
   "statusComingSoon": "Uskoro",
-
   "poiHours": "Radno vrijeme",
   "poiPrice": "Cijena",
   "poiNotes": "Napomene",
   "infoComingSoon": "Informacija uskoro",
-
   "poiListTitle": "Svi sadržaji",
   "poiListTooltip": "Lista sadržaja",
   "poiSearchHint": "Pretraga po nazivu",
-  "poiSearchEmpty": "Nema rezultata."
+  "poiSearchEmpty": "Nema rezultata.",
+  "debugPanelTitle": "Debug panel",
+  "debugGeorefTitle": "Georeferenciranje",
+  "debugControlPoints": "Kontrolne tačke: {count}",
+  "debugRmse": "RMSE: {px} px (≈ {meters} m)",
+  "debugScale": "Razmjera: {meters} m po pikselu",
+  "debugGeorefError": "Georeferenciranje nije dostupno: {error}"
 }

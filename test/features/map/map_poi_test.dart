@@ -20,12 +20,10 @@ Finder get badges => find.descendant(
 );
 
 void main() {
-  testWidgets('pixel POIs get a marker; GPS-only ones wait for phase 3', (
-    tester,
-  ) async {
+  testWidgets('pixel and GPS POIs get a marker', (tester) async {
     await pumpApp(tester, locale: english);
-    expect(badges, findsNWidgets(3));
-    expect(badge('gps-only'), findsNothing);
+    expect(badges, findsNWidgets(4));
+    expect(badge('gps-only'), findsOneWidget);
     // Labels are hidden at the initial (cover) zoom.
     expect(find.text('Coaster'), findsNothing);
   });
@@ -45,7 +43,7 @@ void main() {
 
     await tapChip(tester, 'Sve', delta: -150);
     await tester.pump();
-    expect(badges, findsNWidgets(3));
+    expect(badges, findsNWidgets(4));
   });
 
   testWidgets('tapping a marker opens its localized detail card', (

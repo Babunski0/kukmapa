@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lovcen_mapa/app/app.dart';
+import 'package:lovcen_mapa/core/geo/control_point.dart';
+import 'package:lovcen_mapa/features/map/georef.dart';
 import 'package:lovcen_mapa/features/map/map_meta.dart';
 import 'package:lovcen_mapa/features/poi/model/poi.dart';
 import 'package:lovcen_mapa/features/poi/poi_repository.dart';
@@ -23,7 +25,17 @@ final testPois = parsePois('''
    "name": {"sr": "Dječje igralište", "en": "Children's playground"},
    "pos": {"type": "px", "x": 2100, "y": 2400}},
   {"id": "gps-only", "category": "viewpoint", "name": "GPS",
-   "pos": {"type": "gps", "lat": 42.4, "lon": 18.8}}
+   "pos": {"type": "gps", "lat": 42.41, "lon": 18.81}}
+]
+''');
+
+/// Exact affine set: 0.01° north = 1000 px up, 0.01° east = 1000 px right,
+/// so (42.40, 18.80) lands on pixel (2000, 2000).
+final testControlPoints = parseControlPoints('''
+[
+  {"id": "a", "lat": 42.40, "lon": 18.80, "px": 2000, "py": 2000},
+  {"id": "b", "lat": 42.41, "lon": 18.80, "px": 2000, "py": 1000},
+  {"id": "c", "lat": 42.40, "lon": 18.81, "px": 3000, "py": 2000}
 ]
 ''');
 
@@ -32,6 +44,7 @@ Future<void> pumpApp(
   Locale? locale,
   Future<MapMeta> Function()? loadMeta,
   Future<List<Poi>> Function()? loadPois,
+  Future<List<ControlPoint>> Function()? loadControlPoints,
 }) async {
   // Typical phone in portrait (400x866 logical px).
   tester.view.physicalSize = const Size(1080, 2340);
@@ -46,6 +59,9 @@ Future<void> pumpApp(
         ),
         poisProvider.overrideWith(
           (ref) => loadPois?.call() ?? Future.value(testPois),
+        ),
+        controlPointsProvider.overrideWith(
+          (ref) => loadControlPoints?.call() ?? Future.value(testControlPoints),
         ),
       ],
       child: KukMapApp(locale: locale),

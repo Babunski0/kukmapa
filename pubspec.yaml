@@ -35,6 +35,7 @@ flutter:
   assets:
     - assets/map/map_meta.json
     - assets/data/pois.json
+    - assets/data/control_points.json
     - assets/images/poi/
     # Tile folders below are rewritten by `dart run tools/make_tiles.dart`.
     # BEGIN generated map tiles (tools/make_tiles.dart)

@@ -12,14 +12,12 @@
   "@poisLoadError": {
     "description": "Shown when the bundled list of places (POIs) is missing or broken."
   },
-
   "filterAll": "All",
   "filterActivities": "Activities",
   "filterFoodAndDrink": "Food & drink",
   "filterFamily": "Family",
   "filterTrailsAndViewpoints": "Trails & viewpoints",
   "filterServices": "Services",
-
   "categoryActivity": "Activity",
   "categoryFood": "Food & drink",
   "categoryShop": "Shop",
@@ -28,11 +26,9 @@
   "categoryViewpoint": "Viewpoint",
   "categoryService": "Service",
   "categoryTransport": "Transport",
-
   "statusOpen": "Open",
   "statusClosed": "Closed",
   "statusComingSoon": "Coming soon",
-
   "poiHours": "Opening hours",
   "poiPrice": "Price",
   "poiNotes": "Good to know",
@@ -40,9 +36,48 @@
   "@infoComingSoon": {
     "description": "Shown for a data field whose real value is not known yet."
   },
-
   "poiListTitle": "All places",
   "poiListTooltip": "List of places",
   "poiSearchHint": "Search by name",
-  "poiSearchEmpty": "Nothing found."
+  "poiSearchEmpty": "Nothing found.",
+  "debugPanelTitle": "Debug panel",
+  "@debugPanelTitle": {
+    "description": "Developer-only panel, visible in debug builds."
+  },
+  "debugGeorefTitle": "Georeferencing",
+  "debugControlPoints": "Control points: {count}",
+  "@debugControlPoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "debugRmse": "RMSE: {px} px (≈ {meters} m)",
+  "@debugRmse": {
+    "placeholders": {
+      "px": {
+        "type": "String"
+      },
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "debugScale": "Scale: {meters} m per pixel",
+  "@debugScale": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "debugGeorefError": "Georeferencing unavailable: {error}",
+  "@debugGeorefError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  }
 }

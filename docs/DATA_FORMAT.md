@@ -22,9 +22,10 @@ Vrijednost koja počinje sa `TODO(data)` se u aplikaciji prikazuje kao „Inform
 | `type` | polja | značenje |
 |---|---|---|
 | `px` | `x`, `y` | piksel na **originalnoj** ilustraciji (gornji lijevi ugao je `0,0`, `y` raste nadolje) |
-| `gps` | `lat`, `lon` | WGS84 stepeni; pretvara se u piksel kroz georeferenciranje (faza 3) |
+| `gps` | `lat`, `lon` | WGS84 stepeni; pretvara se u piksel kroz georeferenciranje (`control_points.json`) |
 
-Do faze 3 se na mapi prikazuju samo tačke sa `px`. Tačka sa `gps` se učitava, ali se ne crta.
+Ako georeferenciranje ne uspije (premalo ili neispravne kontrolne tačke), tačke sa `gps` se ne crtaju,
+a tačke sa `px` rade normalno. Greška se vidi u debug panelu.
 
 > Sve trenutne `px` pozicije u `pois.json` su **placeholder** (izmišljene tačke na placeholder mapi).
 > Kad stigne prava ilustracija, sve se moraju ponovo izmjeriti – `TODO(data)`.
@@ -80,7 +81,7 @@ Sa GPS pozicijom:
 | Staze i vidikovci | `trail`, `viewpoint` |
 | Usluge | `service`, `transport`, `shop` |
 
-## `assets/data/control_points.json` (faza 3)
+## `assets/data/control_points.json`
 
 Parovi tačaka za georeferenciranje: ista tačka na terenu (GPS) i na ilustraciji (piksel).
 Minimum 3, preporuka 5–6, raspoređene po ivicama platoa (ne u jednoj liniji).
@@ -94,7 +95,28 @@ Minimum 3, preporuka 5–6, raspoređene po ivicama platoa (ne u jednoj liniji).
 | `id` | string | jedinstven |
 | `lat`, `lon` | broj | WGS84 stepeni, izmjereno na terenu |
 | `px`, `py` | broj | piksel na originalnoj ilustraciji |
-| `note` | string | gdje je tačka (za onoga ko mjeri) |
+| `note` | string | gdje je tačka (za onoga ko mjeri), neobavezno |
+
+Trenutni fajl je **placeholder** (`TODO(data)`): tačke su izmišljene da bi transformacija radila.
+Zamijeniti ih stvarnim mjerenjima.
+
+Kako izmjeriti tačku:
+
+1. Izaberi nešto što se jasno vidi i na terenu i na ilustraciji (ugao zgrade, početak staze, stub).
+2. Na terenu stani tačno na to mjesto i zapiši GPS (lat, lon) sa telefona; sačekaj da preciznost
+   bude ispod ~5 m. Najbolje prosjek 2–3 očitavanja.
+3. Na ilustraciji očitaj piksel istog mjesta (gornji lijevi ugao je 0,0).
+
+Provjera prije ubacivanja u aplikaciju:
+
+```
+dart run tools/check_control_points.dart [putanja/do/fajla.json]
+```
+
+Ispisuje razmjeru (m po pikselu), RMSE i grešku svake tačke, plus RMSE bez te tačke. Ako je jedna
+tačka pogrešno izmjerena, skripta je imenuje („CHECK cpN ... Re-measure it."). Test
+`control_points_data_test.dart` obara CI ako je greška veća od 5 m ili je tačka van ilustracije.
+U aplikaciji (debug build) isti podaci su u debug panelu (ikonica bube).
 
 ## `assets/data/paths.geojson`, `area.geojson` (faza 4)
 

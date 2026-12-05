@@ -3,17 +3,23 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme.dart';
+import '../../core/geo/geo_transform.dart';
 import '../../core/geo/raster_coords.dart';
 import '../poi/model/poi.dart';
 import '../poi/poi_style.dart';
 
-/// Map position of a POI, or `null` when it cannot be placed yet
-/// (GPS positions need georeferencing, phase 3).
-LatLng? poiLatLng(Poi poi, RasterCoords coords) => switch (poi.pos) {
-  PixelPosition(:final x, :final y) => coords.pixelToLatLng(Offset(x, y)),
-  // TODO(phase3): convert through AffineGeoTransform.
-  GpsPosition() => null,
+/// Illustration pixel of a POI. GPS positions go through [transform];
+/// without one (georeferencing failed) they cannot be placed: `null`.
+PixelXY? poiPixel(Poi poi, GeoTransform? transform) => switch (poi.pos) {
+  PixelPosition(:final x, :final y) => (x: x, y: y),
+  GpsPosition(:final lat, :final lon) => transform?.toPixel(lat, lon),
 };
+
+/// Map (CrsSimple) position of a POI, or `null` when it cannot be placed.
+LatLng? poiLatLng(Poi poi, RasterCoords coords, GeoTransform? transform) {
+  final px = poiPixel(poi, transform);
+  return px == null ? null : coords.pixelToLatLng(Offset(px.x, px.y));
+}
 
 /// Category badges for [pois]; names appear from [labelZoom] upwards.
 class PoiMarkerLayer extends StatelessWidget {
@@ -21,12 +27,14 @@ class PoiMarkerLayer extends StatelessWidget {
     super.key,
     required this.pois,
     required this.coords,
+    required this.transform,
     required this.labelZoom,
     required this.onTap,
   });
 
   final List<Poi> pois;
   final RasterCoords coords;
+  final GeoTransform? transform;
   final double labelZoom;
   final ValueChanged<Poi> onTap;
 
@@ -41,7 +49,7 @@ class PoiMarkerLayer extends StatelessWidget {
     return MarkerLayer(
       markers: [
         for (final poi in pois)
-          if (poiLatLng(poi, coords) case final point?)
+          if (poiLatLng(poi, coords, transform) case final point?)
             Marker(
               key: ValueKey(poi.id),
               point: point,

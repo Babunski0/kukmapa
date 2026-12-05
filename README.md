@@ -70,8 +70,15 @@ obara CI.
 Neutralna placeholder slika za kartice: `dart run tools/make_placeholder_poi_image.dart`
 (-> `assets/images/poi/placeholder.png`).
 
-Koordinate POI-ja i kontrolnih tačaka zadaju se u pikselima originalne ilustracije (gornji lijevi
-ugao je 0,0). Placeholder mapa ima mrežu sa ispisanim pikselima na svakih 512 px.
+POI se zadaje u pikselima originalne ilustracije (gornji lijevi ugao je 0,0) ili GPS-om; GPS se
+pretvara u piksel preko kontrolnih tačaka (`assets/data/control_points.json`, afina transformacija
+metodom najmanjih kvadrata). Placeholder mapa ima mrežu sa ispisanim pikselima na svakih 512 px.
+
+Provjera kontrolnih tačaka (RMSE, greška po tački, sumnjiva tačka):
+
+```
+dart run tools/check_control_points.dart
+```
 
 ## Pravila
 

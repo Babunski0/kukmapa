@@ -1,0 +1,8 @@
+[
+  {"id": "cp1", "lat": 42.399620, "lon": 18.796525, "px": 900, "py": 2000, "note": "TODO(data) zapadna ivica platoa"},
+  {"id": "cp2", "lat": 42.401358, "lon": 18.797585, "px": 1400, "py": 1300, "note": "TODO(data) sjeverozapad"},
+  {"id": "cp3", "lat": 42.402134, "lon": 18.801421, "px": 2700, "py": 1250, "note": "TODO(data) sjeveroistok"},
+  {"id": "cp4", "lat": 42.400645, "lon": 18.803724, "px": 3300, "py": 2100, "note": "TODO(data) istočna ivica"},
+  {"id": "cp5", "lat": 42.398644, "lon": 18.802427, "px": 2700, "py": 2900, "note": "TODO(data) jugoistok"},
+  {"id": "cp6", "lat": 42.398131, "lon": 18.798827, "px": 1500, "py": 2850, "note": "TODO(data) jugozapad"}
+]

@@ -9,11 +9,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../debug/debug_panel.dart';
 import '../poi/model/poi.dart';
 import '../poi/poi_detail_sheet.dart';
 import '../poi/poi_filter.dart';
 import '../poi/poi_filter_bar.dart';
 import '../poi/poi_repository.dart';
+import 'georef.dart';
 import 'map_meta.dart';
 import 'poi_marker_layer.dart';
 
@@ -55,6 +57,12 @@ class _MapScreenState extends ConsumerState<MapScreen>
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          if (debugPanelEnabled)
+            IconButton(
+              icon: const Icon(Icons.bug_report_outlined),
+              tooltip: l10n.debugPanelTitle,
+              onPressed: () => showDebugPanel(context),
+            ),
           IconButton(
             icon: const Icon(Icons.format_list_bulleted_rounded),
             tooltip: l10n.poiListTooltip,
@@ -74,6 +82,8 @@ class _MapScreenState extends ConsumerState<MapScreen>
                 PoiMarkerLayer(
                   pois: ref.watch(visiblePoisProvider),
                   coords: meta.rasterCoords,
+                  // GPS-positioned POIs appear once the fit is ready.
+                  transform: ref.watch(geoTransformProvider).value,
                   labelZoom: labelZoomFor(meta),
                   onTap: (poi) => showPoiDetailSheet(context, poi),
                 ),
@@ -108,7 +118,13 @@ class _MapScreenState extends ConsumerState<MapScreen>
   /// Flies to [poi] (clearing a filter that would hide it) and opens its card.
   Future<void> _focus(Poi poi) async {
     final meta = ref.read(mapMetaProvider).value;
-    final point = meta == null ? null : poiLatLng(poi, meta.rasterCoords);
+    final point = meta == null
+        ? null
+        : poiLatLng(
+            poi,
+            meta.rasterCoords,
+            ref.read(geoTransformProvider).value,
+          );
     final filter = ref.read(poiFilterProvider);
     if (filter != null && !filter.matches(poi)) {
       ref.read(poiFilterProvider.notifier).select(null);
