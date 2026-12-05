@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "Kuk Map",
+  "@appTitle": {
+    "description": "Working (neutral) app name shown in the title bar and task switcher."
+  },
+  "mapPlaceholder": "The map will appear here.",
+  "@mapPlaceholder": {
+    "description": "Temporary text on the empty map screen until tiles are added (phase 1)."
+  }
+}
