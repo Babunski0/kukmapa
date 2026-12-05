@@ -3,5 +3,10 @@
   "height": 4096,
   "maxZoom": 4,
   "tileSize": 256,
-  "attribution": "© OpenStreetMap contributors"
+  "attribution": "© OpenStreetMap contributors",
+  "start": {
+    "x": 1300,
+    "y": 2700,
+    "width": 900
+  }
 }

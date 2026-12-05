@@ -12,6 +12,9 @@ MapMeta _$MapMetaFromJson(Map<String, dynamic> json) => MapMeta(
   maxZoom: (json['maxZoom'] as num).toInt(),
   tileSize: (json['tileSize'] as num).toInt(),
   attribution: json['attribution'] as String?,
+  start: json['start'] == null
+      ? null
+      : MapStartView.fromJson(json['start'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$MapMetaToJson(MapMeta instance) => <String, dynamic>{
@@ -20,4 +23,18 @@ Map<String, dynamic> _$MapMetaToJson(MapMeta instance) => <String, dynamic>{
   'maxZoom': instance.maxZoom,
   'tileSize': instance.tileSize,
   'attribution': instance.attribution,
+  'start': instance.start,
 };
+
+MapStartView _$MapStartViewFromJson(Map<String, dynamic> json) => MapStartView(
+  x: (json['x'] as num).toDouble(),
+  y: (json['y'] as num).toDouble(),
+  width: (json['width'] as num).toDouble(),
+);
+
+Map<String, dynamic> _$MapStartViewToJson(MapStartView instance) =>
+    <String, dynamic>{
+      'x': instance.x,
+      'y': instance.y,
+      'width': instance.width,
+    };

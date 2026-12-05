@@ -15,6 +15,6 @@ Osvježavanje (npr. kad neko na OSM-u ucrta nove sadržaje):
 
 1. Ponovo preuzmi isti URL u `kuk_osm.json` (jedan zahtjev; OSM API nije za masovno preuzimanje).
 2. `dart run tools/make_osm_map.dart`
-3. `dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors"`
+3. `dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors" --start 1300,2700,900`
 
 Kad stigne prava ilustracija, ovaj folder i `make_osm_map.dart` više nisu potrebni.

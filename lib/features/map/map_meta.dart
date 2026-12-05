@@ -21,6 +21,7 @@ class MapMeta {
     required this.maxZoom,
     required this.tileSize,
     this.attribution,
+    this.start,
   });
 
   factory MapMeta.fromJson(Map<String, dynamic> json) =>
@@ -35,10 +36,29 @@ class MapMeta {
   /// data, e.g. OpenStreetMap); `null` for our own artwork.
   final String? attribution;
 
+  /// What the map shows when it opens; `null` shows the whole image.
+  final MapStartView? start;
+
   RasterCoords get rasterCoords =>
       RasterCoords(width: width, height: height, maxZoom: maxZoom);
 
   Map<String, dynamic> toJson() => _$MapMetaToJson(this);
+}
+
+/// Opening view: centre pixel ([x], [y]) and how many image pixels of
+/// width fit across the screen.
+@JsonSerializable()
+class MapStartView {
+  const MapStartView({required this.x, required this.y, required this.width});
+
+  factory MapStartView.fromJson(Map<String, dynamic> json) =>
+      _$MapStartViewFromJson(json);
+
+  final double x;
+  final double y;
+  final double width;
+
+  Map<String, dynamic> toJson() => _$MapStartViewToJson(this);
 }
 
 final mapMetaProvider = FutureProvider<MapMeta>((ref) async {

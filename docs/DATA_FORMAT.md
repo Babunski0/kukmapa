@@ -147,7 +147,12 @@ aplikacija za snimanje rute, izvoz u GPX) samo se kopira ovdje.
 Generiše `dart run tools/make_tiles.dart`. Ne mijenja se ručno.
 
 ```json
-{"width": 4096, "height": 4096, "maxZoom": 4, "tileSize": 256, "attribution": "© OpenStreetMap contributors"}
+{"width": 4096, "height": 4096, "maxZoom": 4, "tileSize": 256,
+ "attribution": "© OpenStreetMap contributors",
+ "start": {"x": 1300, "y": 2700, "width": 900}}
 ```
 
 `attribution` (neobavezno) se prikazuje na mapi; obavezno dok je mapa izvedena iz OSM podataka.
+
+`start` (neobavezno, `--start x,y,width`) je pogled pri otvaranju: centar u pikselima ilustracije i
+koliko piksela širine staje preko ekrana. Bez njega se prikazuje cijela slika.

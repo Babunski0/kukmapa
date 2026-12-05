@@ -48,6 +48,7 @@ class MapMetaData {
     required this.maxZoom,
     required this.tileSize,
     this.attribution,
+    this.start,
   });
 
   final int width;
@@ -58,13 +59,18 @@ class MapMetaData {
   /// Credit the app must show for the map image (e.g. OpenStreetMap).
   final String? attribution;
 
-  MapMetaData withAttribution(String? text) => MapMetaData(
-    width: width,
-    height: height,
-    maxZoom: maxZoom,
-    tileSize: tileSize,
-    attribution: text,
-  );
+  /// What the map shows when it opens; `null` shows the whole image.
+  final StartView? start;
+
+  MapMetaData withOptions({String? attribution, StartView? start}) =>
+      MapMetaData(
+        width: width,
+        height: height,
+        maxZoom: maxZoom,
+        tileSize: tileSize,
+        attribution: attribution,
+        start: start,
+      );
 
   Map<String, Object> toJson() => {
     'width': width,
@@ -72,7 +78,26 @@ class MapMetaData {
     'maxZoom': maxZoom,
     'tileSize': tileSize,
     'attribution': ?attribution,
+    'start': ?start?.toJson(),
   };
+}
+
+/// Opening view: centre pixel ([x], [y]) and how many image pixels wide.
+class StartView {
+  const StartView(this.x, this.y, this.width);
+
+  /// Parses `x,y,width`; `null` when malformed.
+  static StartView? parse(String text) {
+    final v = text.split(',').map((s) => num.tryParse(s.trim())).toList();
+    if (v.length != 3 || v.any((n) => n == null) || v[2]! <= 0) return null;
+    return StartView(v[0]!, v[1]!, v[2]!);
+  }
+
+  final num x;
+  final num y;
+  final num width;
+
+  Map<String, Object> toJson() => {'x': x, 'y': y, 'width': width};
 }
 
 /// Cuts [source] into `{outDir}/{z}/{x}/{y}.png` for zoom 0..maxZoom.

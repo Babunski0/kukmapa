@@ -2,10 +2,13 @@
 //
 // Usage (from the project root):
 //   dart run tools/make_tiles.dart <image.png> [--attribution "text"]
+//       [--start x,y,width]
 //
 // --attribution: credit the app shows on the map, required when the image
 // is derived from licensed data (OpenStreetMap: "© OpenStreetMap
 // contributors").
+// --start: what the map shows when it opens, a centre pixel and a width in
+// image pixels (e.g. 1250,2400,900). Without it the whole image is shown.
 //
 // Writes assets/map/tiles/{z}/{x}/{y}.png, assets/map/map_meta.json and the
 // list of tile folders in pubspec.yaml. Same layout as
@@ -21,22 +24,29 @@ import 'src/tiling.dart';
 const _tilesDir = 'assets/map/tiles';
 const _metaFile = 'assets/map/map_meta.json';
 const _pubspec = 'pubspec.yaml';
+const _options = {'--attribution', '--start'};
 
 void main(List<String> args) {
-  final attrAt = args.indexOf('--attribution');
-  final attribution = attrAt >= 0 && attrAt + 1 < args.length
-      ? args[attrAt + 1]
-      : null;
-  final rest = [
-    for (var i = 0; i < args.length; i++)
-      if (attrAt < 0 || (i != attrAt && i != attrAt + 1)) args[i],
-  ];
-  if (rest.length != 1 || rest.first == '-h' || rest.first == '--help') {
+  final options = <String, String>{};
+  final rest = <String>[];
+  for (var i = 0; i < args.length; i++) {
+    if (_options.contains(args[i]) && i + 1 < args.length) {
+      options[args[i]] = args[++i];
+    } else {
+      rest.add(args[i]);
+    }
+  }
+  final startText = options['--start'];
+  final start = startText == null ? null : StartView.parse(startText);
+  if (rest.length != 1 ||
+      rest.first == '-h' ||
+      rest.first == '--help' ||
+      (startText != null && start == null)) {
     print(
       'Usage: dart run tools/make_tiles.dart <image.png> '
-      '[--attribution "text"]',
+      '[--attribution "text"] [--start x,y,width]',
     );
-    exit(rest.length == 1 ? 0 : 64);
+    exit(rest.length == 1 && startText == null ? 0 : 64);
   }
   final input = File(rest.first);
   if (!input.existsSync()) {
@@ -60,7 +70,7 @@ void main(List<String> args) {
     source,
     Directory(_tilesDir),
     log: print,
-  ).withAttribution(attribution);
+  ).withOptions(attribution: options['--attribution'], start: start);
   writeMeta(meta, File(_metaFile));
 
   final pubspec = File(_pubspec);

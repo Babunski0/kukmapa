@@ -336,6 +336,11 @@ class IllustratedMap extends StatelessWidget {
   /// never lets the viewport become larger than the image.
   static const _coverEpsilon = 0.001;
 
+  /// Zoom at which [start] spans [viewportWidth] logical pixels: at
+  /// `maxZoom` one image pixel is one logical pixel.
+  double startZoom(MapStartView start, double viewportWidth) =>
+      meta.maxZoom + math.log(viewportWidth / start.width) / math.ln2;
+
   @override
   Widget build(BuildContext context) {
     final coords = meta.rasterCoords;
@@ -345,14 +350,23 @@ class IllustratedMap extends StatelessWidget {
         // initial camera would then start at zoom ~0, outside the bounds.
         if (constraints.biggest.isEmpty) return const SizedBox.expand();
         final minZoom = coords.coverZoom(constraints.biggest) + _coverEpsilon;
+        final maxZoom = (meta.maxZoom + overZoom).toDouble();
+        final start = meta.start;
         return FlutterMap(
           mapController: controller,
           options: MapOptions(
             crs: coords.crs,
-            initialCenter: coords.center,
-            initialZoom: minZoom,
+            initialCenter: start == null
+                ? coords.center
+                : coords.pixelToLatLng(Offset(start.x, start.y)),
+            initialZoom: start == null
+                ? minZoom
+                : startZoom(
+                    start,
+                    constraints.maxWidth,
+                  ).clamp(minZoom, maxZoom),
             minZoom: minZoom,
-            maxZoom: (meta.maxZoom + overZoom).toDouble(),
+            maxZoom: maxZoom,
             backgroundColor: AppColors.parchment,
             backgroundGridOptions: null,
             cameraConstraint: CameraConstraint.contain(bounds: coords.bounds),

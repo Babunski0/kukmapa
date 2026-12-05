@@ -44,7 +44,7 @@ Dok ne stigne naručena ilustracija, mapa je stilizovani crtež platoa iz OpenSt
 
 ```
 dart run tools/make_osm_map.dart
-dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors"
+dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors" --start 1300,2700,900
 ```
 
 `make_osm_map.dart` piše i kontrolne tačke (tačne, jer je projekcija poznata), staze iz OSM-a,
