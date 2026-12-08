@@ -67,6 +67,10 @@ Za iPhone na istoj Wi-Fi mreži: `dart run tools/serve_web.dart --lan` ispiše a
 lokacija na iPhone-u tako ne radi (Safari je daje samo preko https), ali mapa, sadržaji i simulirana
 šetnja rade. Server samo servira fajlove iz `build/web`; zaustavlja se sa Ctrl+C.
 
+Za drugi računar bez Fluttera (npr. laptop): `dart run tools/pack_web.dart` napravi
+`build/share/KukMapa-web.zip`. Na tom računaru: raspakuj, dupli klik na `KukMapa.exe`, mapa se otvori u
+browseru (radi bez interneta). Uputstvo je i u `PROCITAJ.txt` u zip-u.
+
 ## Generisanje pločica mape
 
 Mapa je jedna velika ilustracija isječena na pločice 256×256 (`assets/map/tiles/{z}/{x}/{y}.png`)

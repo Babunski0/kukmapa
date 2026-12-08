@@ -7,11 +7,14 @@
 // With --lan phones on the same Wi-Fi can open it too, at the address the
 // script prints; Windows may ask once to allow it through the firewall.
 // Read-only: serves files from build/web and nothing else.
+//
+// Portable copy (another computer without Flutter): `dart run
+// tools/pack_web.dart` puts this server, compiled, next to a `web` folder
+// in build/share/KukMapa-web.zip. Double-clicking it there serves that
+// folder and opens the browser.
 // ignore_for_file: avoid_print
 
 import 'dart:io';
-
-const _root = 'build/web';
 
 const _types = {
   '.html': 'text/html; charset=utf-8',
@@ -40,9 +43,15 @@ Future<void> main(List<String> args) async {
     print('Usage: dart run tools/serve_web.dart [--lan] [--port 8080]');
     exit(64);
   }
-  final root = Directory(_root);
-  if (!File('$_root/index.html').existsSync()) {
-    stderr.writeln('No $_root/index.html: run `flutter build web` first.');
+  // In the project: build/web. In the portable copy: web/ next to the exe.
+  final portable = Directory(
+    '${File(Platform.resolvedExecutable).parent.path}/web',
+  );
+  final root = File('build/web/index.html').existsSync()
+      ? Directory('build/web')
+      : portable;
+  if (!File('${root.path}/index.html').existsSync()) {
+    stderr.writeln('No build/web/index.html: run `flutter build web` first.');
     exit(66);
   }
   final rootPath = root.absolute.uri.normalizePath().toFilePath();
@@ -61,7 +70,10 @@ Future<void> main(List<String> args) async {
       }
     }
   }
-  print('Stop with Ctrl+C.');
+  print('Stop with Ctrl+C (or close this window).');
+  if (root == portable && Platform.isWindows) {
+    await Process.run('cmd', ['/c', 'start', '', 'http://localhost:$port']);
+  }
 
   await for (final request in server) {
     final response = request.response;
@@ -75,7 +87,7 @@ Future<void> main(List<String> args) async {
     final file = File(
       root.absolute.uri.resolve('.$path').normalizePath().toFilePath(),
     );
-    // Never serve anything outside build/web.
+    // Never serve anything outside the web folder.
     if (!file.path.startsWith(rootPath) || !file.existsSync()) {
       response.statusCode = HttpStatus.notFound;
       await response.close();
