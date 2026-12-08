@@ -75,6 +75,8 @@ void main() {
     expect(find.text('Coming soon'), findsOneWidget);
     expect(find.text('Opening hours'), findsNothing);
     expect(find.text('Price'), findsNothing);
+    // Its description is a TODO(data) placeholder: left out entirely.
+    expect(find.text('Information coming soon'), findsNothing);
   });
 
   testWidgets('list: search, then tap flies to the POI and opens its card', (

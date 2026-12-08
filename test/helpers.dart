@@ -23,6 +23,7 @@ final testPois = parsePois('''
    "notes": {"sr": "Min. visina 120 cm", "en": "Min. height 120 cm"}},
   {"id": "cafe", "category": "food",
    "name": {"sr": "Kafić", "en": "Café"},
+   "description": "TODO(data)",
    "pos": {"type": "px", "x": 2300, "y": 2100}, "status": "coming_soon"},
   {"id": "playground", "category": "family",
    "name": {"sr": "Dječje igralište", "en": "Children's playground"},

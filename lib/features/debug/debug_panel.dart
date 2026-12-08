@@ -2,14 +2,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/build_flags.dart';
 import '../../core/geo/geo_transform.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../map/georef.dart';
 import '../map/user_location.dart';
 
-/// Developer tools; shown in debug builds, and in a release build made
-/// with `--dart-define=DEBUG_PANEL=true` (the web demo, see README).
-const debugPanelEnabled = kDebugMode || bool.fromEnvironment('DEBUG_PANEL');
+/// Developer tools; shown in debug builds and presentation builds
+/// (`--dart-define=DEMO=true`, see README).
+const debugPanelEnabled = kDebugMode || demoBuild;
 
 Future<void> showDebugPanel(BuildContext context) => showModalBottomSheet<void>(
   context: context,

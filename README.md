@@ -55,12 +55,12 @@ obod platoa i simulirane šetnje po stvarnim stazama.
 Za pokazivanje bez emulatora. Ista aplikacija radi u browseru:
 
 ```
-flutter build web --release --dart-define=DEBUG_PANEL=true
+flutter build web --release --dart-define=DEMO=true
 dart run tools/serve_web.dart
 ```
 
-Pa otvori http://localhost:8080. `DEBUG_PANEL=true` ostavlja debug panel (simulacija šetnje) i u
-release buildu; bez toga ga nema.
+Pa otvori http://localhost:8080. `DEMO=true` je build za prezentaciju: dugme "Demo šetnja" (avatar prošeta platoom
+snimljenom rutom) i debug panel. Bez toga ih u release buildu nema.
 
 Za iPhone na istoj Wi-Fi mreži: `dart run tools/serve_web.dart --lan` ispiše adresu oblika
 `http://192.168.x.x:8080` koja se otvori u Safariju (Windows jednom pita za firewall). Prava GPS

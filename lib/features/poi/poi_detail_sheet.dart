@@ -77,7 +77,15 @@ class PoiDetails extends StatelessWidget {
             ),
           ],
         ),
-        ..._paragraph(context, null, null, poi.description, lang),
+        // A missing description is left out rather than shown as "coming soon".
+        ..._paragraph(
+          context,
+          null,
+          null,
+          poi.description,
+          lang,
+          showPending: false,
+        ),
         ..._paragraph(
           context,
           Icons.schedule_rounded,
@@ -109,13 +117,14 @@ class PoiDetails extends StatelessWidget {
     IconData? icon,
     String? title,
     LocalizedText? text,
-    String lang,
-  ) {
+    String lang, {
+    bool showPending = true,
+  }) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final (body, pending) = switch (FieldText.of(text, lang)) {
       FieldMissing() => (null, false),
-      FieldPending() => (l10n.infoComingSoon, true),
+      FieldPending() => (showPending ? l10n.infoComingSoon : null, true),
       FieldValue(:final text) => (text, false),
     };
     if (body == null) return const [];

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lovcen_mapa/app/locale.dart';
 import 'package:lovcen_mapa/core/location/location_source.dart';
 import 'package:lovcen_mapa/core/location/user_fix.dart';
+import 'package:lovcen_mapa/features/map/location_controls.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers.dart';
@@ -47,7 +48,7 @@ class FakeSource implements LocationSource {
 }
 
 final avatar = find.byKey(const ValueKey('user-avatar'));
-final locationButton = find.byType(FloatingActionButton);
+final locationButton = find.byType(LocationButton);
 
 /// Pixel (native illustration resolution) where the avatar is drawn.
 Offset avatarPixel(WidgetTester tester) {

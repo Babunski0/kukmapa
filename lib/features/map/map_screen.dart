@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/build_flags.dart';
+import '../../app/language.dart';
 import '../../app/routes.dart';
 import '../../app/theme.dart';
 import '../../core/geo/geo_transform.dart';
@@ -20,6 +22,7 @@ import '../poi/poi_filter.dart';
 import '../poi/poi_filter_bar.dart';
 import '../poi/poi_repository.dart';
 import 'avatar_layer.dart';
+import 'demo_controls.dart';
 import 'georef.dart';
 import 'location_controls.dart';
 import 'map_meta.dart';
@@ -92,6 +95,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          if (demoModeEnabled) const LanguageButton(),
           if (debugPanelEnabled)
             IconButton(
               icon: const Icon(Icons.bug_report_outlined),
@@ -119,7 +123,8 @@ class _MapScreenState extends ConsumerState<MapScreen>
                 if (_following) setState(() => _following = false);
               },
               layers: [
-                if (debugPanelEnabled)
+                // Development aid only; not in presentation builds.
+                if (debugPanelEnabled && !demoBuild)
                   TrailsDebugLayer(coords: meta.rasterCoords),
                 PoiMarkerLayer(
                   pois: ref.watch(visiblePoisProvider),
@@ -145,6 +150,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
               bottom: 20,
               child: LocationBanner(),
             ),
+            if (demoModeEnabled)
+              Positioned(
+                right: 16,
+                bottom: 88,
+                child: DemoButton(
+                  onStarted: () => setState(() => _following = true),
+                ),
+              ),
             Positioned(
               right: 16,
               bottom: 16,

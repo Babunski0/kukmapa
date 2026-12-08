@@ -4,7 +4,8 @@
 // Usage (from the project root, Windows):
 //   dart run tools/pack_web.dart
 //
-// Builds the web release (with the debug panel for the walk simulation),
+// Builds the web release as a presentation build (demo walk button and
+// debug panel),
 // compiles tools/serve_web.dart to KukMapa.exe and writes
 // build/share/KukMapa-web.zip.
 // ignore_for_file: avoid_print
@@ -24,7 +25,7 @@ Kuk Mapa - web verzija (radni demo, bez interneta)
 
 Ako Windows kaze "Windows protected your PC": More info -> Run anyway.
 
-Simulirana setnja: ikonica bubice -> GPX -> ruta -> dugme lokacije dolje desno.
+Demo: dugme "Demo setnja" dolje desno - avatar prosece platoom. Ponovo: Zaustavi demo.
 Map data (c) OpenStreetMap contributors.
 ''';
 
@@ -37,7 +38,7 @@ Future<void> main() async {
     'build',
     'web',
     '--release',
-    '--dart-define=DEBUG_PANEL=true',
+    '--dart-define=DEMO=true',
   ]);
 
   final out = Directory(_out);

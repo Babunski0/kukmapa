@@ -170,5 +170,14 @@
   },
   "@locationNotOnKuk": {
     "description": "Banner when the user is outside the plateau of the upper cable car station."
+  },
+  "demoStart": "Demo walk",
+  "@demoStart": {
+    "description": "Button in presentation builds: replays a recorded walk over the plateau."
+  },
+  "demoStop": "Stop demo",
+  "languageSwitch": "Change language",
+  "@languageSwitch": {
+    "description": "Screen-reader label of the SR/EN button."
   }
 }

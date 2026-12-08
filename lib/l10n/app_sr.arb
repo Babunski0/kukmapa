@@ -63,5 +63,8 @@
   "debugFixAccuracy": "Preciznost: ±{meters} m, brzina {speed} m/s, smjer {heading}",
   "debugFixPixel": "Piksel: {value}",
   "debugTrailDistance": "{meters} m od najbliže staze",
-  "debugRoute": "Ruta: {name}"
+  "debugRoute": "Ruta: {name}",
+  "demoStart": "Demo šetnja",
+  "demoStop": "Zaustavi demo",
+  "languageSwitch": "Promijeni jezik"
 }
