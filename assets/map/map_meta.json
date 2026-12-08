@@ -6,7 +6,7 @@
   "attribution": "© OpenStreetMap contributors",
   "start": {
     "x": 1300,
-    "y": 2700,
-    "width": 900
+    "y": 2650,
+    "size": 900
   }
 }

@@ -149,10 +149,10 @@ Generiše `dart run tools/make_tiles.dart`. Ne mijenja se ručno.
 ```json
 {"width": 4096, "height": 4096, "maxZoom": 4, "tileSize": 256,
  "attribution": "© OpenStreetMap contributors",
- "start": {"x": 1300, "y": 2700, "width": 900}}
+ "start": {"x": 1300, "y": 2650, "size": 900}}
 ```
 
 `attribution` (neobavezno) se prikazuje na mapi; obavezno dok je mapa izvedena iz OSM podataka.
 
-`start` (neobavezno, `--start x,y,width`) je pogled pri otvaranju: centar u pikselima ilustracije i
-koliko piksela širine staje preko ekrana. Bez njega se prikazuje cijela slika.
+`start` (neobavezno, `--start x,y,size`) je pogled pri otvaranju: centar u pikselima ilustracije i
+stranica kvadrata (u pikselima) koji staje na ekran, bilo da je telefon ili široki prozor browsera. Bez njega se prikazuje cijela slika.

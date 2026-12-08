@@ -7,8 +7,9 @@ import '../../l10n/gen/app_localizations.dart';
 import '../map/georef.dart';
 import '../map/user_location.dart';
 
-/// Developer tools; shown only in debug builds.
-const debugPanelEnabled = kDebugMode;
+/// Developer tools; shown in debug builds, and in a release build made
+/// with `--dart-define=DEBUG_PANEL=true` (the web demo, see README).
+const debugPanelEnabled = kDebugMode || bool.fromEnvironment('DEBUG_PANEL');
 
 Future<void> showDebugPanel(BuildContext context) => showModalBottomSheet<void>(
   context: context,

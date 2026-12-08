@@ -44,11 +44,28 @@ Dok ne stigne naručena ilustracija, mapa je stilizovani crtež platoa iz OpenSt
 
 ```
 dart run tools/make_osm_map.dart
-dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors" --start 1300,2700,900
+dart run tools/make_tiles.dart build/osm_map.png --attribution "© OpenStreetMap contributors" --start 1300,2650,900
 ```
 
 `make_osm_map.dart` piše i kontrolne tačke (tačne, jer je projekcija poznata), staze iz OSM-a,
 obod platoa i simulirane šetnje po stvarnim stazama.
+
+## Web verzija (laptop i iPhone preko Wi-Fi-ja)
+
+Za pokazivanje bez emulatora. Ista aplikacija radi u browseru:
+
+```
+flutter build web --release --dart-define=DEBUG_PANEL=true
+dart run tools/serve_web.dart
+```
+
+Pa otvori http://localhost:8080. `DEBUG_PANEL=true` ostavlja debug panel (simulacija šetnje) i u
+release buildu; bez toga ga nema.
+
+Za iPhone na istoj Wi-Fi mreži: `dart run tools/serve_web.dart --lan` ispiše adresu oblika
+`http://192.168.x.x:8080` koja se otvori u Safariju (Windows jednom pita za firewall). Prava GPS
+lokacija na iPhone-u tako ne radi (Safari je daje samo preko https), ali mapa, sadržaji i simulirana
+šetnja rade. Server samo servira fajlove iz `build/web`; zaustavlja se sa Ctrl+C.
 
 ## Generisanje pločica mape
 

@@ -29,12 +29,8 @@ Map<String, dynamic> _$MapMetaToJson(MapMeta instance) => <String, dynamic>{
 MapStartView _$MapStartViewFromJson(Map<String, dynamic> json) => MapStartView(
   x: (json['x'] as num).toDouble(),
   y: (json['y'] as num).toDouble(),
-  width: (json['width'] as num).toDouble(),
+  size: (json['size'] as num).toDouble(),
 );
 
 Map<String, dynamic> _$MapStartViewToJson(MapStartView instance) =>
-    <String, dynamic>{
-      'x': instance.x,
-      'y': instance.y,
-      'width': instance.width,
-    };
+    <String, dynamic>{'x': instance.x, 'y': instance.y, 'size': instance.size};

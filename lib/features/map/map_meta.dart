@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -45,18 +46,23 @@ class MapMeta {
   Map<String, dynamic> toJson() => _$MapMetaToJson(this);
 }
 
-/// Opening view: centre pixel ([x], [y]) and how many image pixels of
-/// width fit across the screen.
+/// Opening view: centre pixel ([x], [y]) and the side of the square (image
+/// pixels) that fits on the screen, whatever its shape.
 @JsonSerializable()
 class MapStartView {
-  const MapStartView({required this.x, required this.y, required this.width});
+  const MapStartView({required this.x, required this.y, required this.size});
 
   factory MapStartView.fromJson(Map<String, dynamic> json) =>
       _$MapStartViewFromJson(json);
 
   final double x;
   final double y;
-  final double width;
+  final double size;
+
+  /// Zoom at which the square just fits [viewport] (logical px); at
+  /// [maxZoom] one image pixel is one logical pixel.
+  double zoomFor(Size viewport, int maxZoom) =>
+      maxZoom + math.log(viewport.shortestSide / size) / math.ln2;
 
   Map<String, dynamic> toJson() => _$MapStartViewToJson(this);
 }

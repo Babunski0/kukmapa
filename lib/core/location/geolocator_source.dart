@@ -81,14 +81,16 @@ class GeolocatorApi {
   /// On Android, Google Play services may ask the user to turn on its
   /// "Location Accuracy" when that phone setting is off. That dialog belongs
   /// to the phone, not to this app, and GPS works either way.
-  static LocationSettings locationSettings() => switch (defaultTargetPlatform) {
-    TargetPlatform.android => AndroidSettings(
-      intervalDuration: const Duration(seconds: 1),
-    ),
-    TargetPlatform.iOS => AppleSettings(
-      activityType: ActivityType.fitness,
-      pauseLocationUpdatesAutomatically: false,
-    ),
-    _ => const LocationSettings(),
-  };
+  static LocationSettings locationSettings() => kIsWeb
+      ? const LocationSettings()
+      : switch (defaultTargetPlatform) {
+          TargetPlatform.android => AndroidSettings(
+            intervalDuration: const Duration(seconds: 1),
+          ),
+          TargetPlatform.iOS => AppleSettings(
+            activityType: ActivityType.fitness,
+            pauseLocationUpdatesAutomatically: false,
+          ),
+          _ => const LocationSettings(),
+        };
 }

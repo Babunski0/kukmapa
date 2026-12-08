@@ -2,13 +2,14 @@
 //
 // Usage (from the project root):
 //   dart run tools/make_tiles.dart <image.png> [--attribution "text"]
-//       [--start x,y,width]
+//       [--start x,y,size]
 //
 // --attribution: credit the app shows on the map, required when the image
 // is derived from licensed data (OpenStreetMap: "© OpenStreetMap
 // contributors").
-// --start: what the map shows when it opens, a centre pixel and a width in
-// image pixels (e.g. 1250,2400,900). Without it the whole image is shown.
+// --start: what the map shows when it opens, a centre pixel and the side of
+// a square in image pixels that fits the screen (e.g. 1300,2650,900).
+// Without it the whole image is shown.
 //
 // Writes assets/map/tiles/{z}/{x}/{y}.png, assets/map/map_meta.json and the
 // list of tile folders in pubspec.yaml. Same layout as
@@ -44,7 +45,7 @@ void main(List<String> args) {
       (startText != null && start == null)) {
     print(
       'Usage: dart run tools/make_tiles.dart <image.png> '
-      '[--attribution "text"] [--start x,y,width]',
+      '[--attribution "text"] [--start x,y,size]',
     );
     exit(rest.length == 1 && startText == null ? 0 : 64);
   }

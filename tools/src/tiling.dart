@@ -82,11 +82,12 @@ class MapMetaData {
   };
 }
 
-/// Opening view: centre pixel ([x], [y]) and how many image pixels wide.
+/// Opening view: centre pixel ([x], [y]) and the side of the square (image
+/// pixels) that fits on the screen.
 class StartView {
-  const StartView(this.x, this.y, this.width);
+  const StartView(this.x, this.y, this.size);
 
-  /// Parses `x,y,width`; `null` when malformed.
+  /// Parses `x,y,size`; `null` when malformed.
   static StartView? parse(String text) {
     final v = text.split(',').map((s) => num.tryParse(s.trim())).toList();
     if (v.length != 3 || v.any((n) => n == null) || v[2]! <= 0) return null;
@@ -95,9 +96,9 @@ class StartView {
 
   final num x;
   final num y;
-  final num width;
+  final num size;
 
-  Map<String, Object> toJson() => {'x': x, 'y': y, 'width': width};
+  Map<String, Object> toJson() => {'x': x, 'y': y, 'size': size};
 }
 
 /// Cuts [source] into `{outDir}/{z}/{x}/{y}.png` for zoom 0..maxZoom.

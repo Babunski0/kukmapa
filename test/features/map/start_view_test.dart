@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lovcen_mapa/features/map/map_meta.dart';
@@ -21,7 +23,7 @@ void main() {
       height: 4096,
       maxZoom: 4,
       tileSize: 256,
-      start: MapStartView(x: 1000, y: 1500, width: 800),
+      start: MapStartView(x: 1000, y: 1500, size: 800),
     );
     await pumpApp(tester, loadMeta: () async => meta);
     final camera = cameraOf(tester);
@@ -33,16 +35,22 @@ void main() {
     expect(center.dy, closeTo(1500, 0.5));
   });
 
+  test('the start square fits the shorter side of the screen', () {
+    const start = MapStartView(x: 0, y: 0, size: 800);
+    expect(start.zoomFor(const Size(400, 866), 4), closeTo(3, 1e-9));
+    expect(start.zoomFor(const Size(1600, 800), 4), closeTo(4, 1e-9));
+  });
+
   test('start view is read from map_meta.json', () {
     final meta = MapMeta.fromJson({
       'width': 10,
       'height': 10,
       'maxZoom': 0,
       'tileSize': 256,
-      'start': {'x': 1, 'y': 2, 'width': 3},
+      'start': {'x': 1, 'y': 2, 'size': 3},
     });
     expect(meta.start?.x, 1);
     expect(meta.start?.y, 2);
-    expect(meta.start?.width, 3);
+    expect(meta.start?.size, 3);
   });
 }
